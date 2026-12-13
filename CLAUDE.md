@@ -7,8 +7,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Faro: an iOS app that runs MLX language models locally on-device (any Hugging
 Face repo, not a closed catalog), exposes an OpenAI-compatible HTTP server so
 other devices on the LAN can use the phone's model, and includes an MCP
-client so the local model can call tools. Everything in Spanish (UI strings,
-commit messages) — match that when writing user-facing text.
+client so the local model can call tools. Write everything new in English: commit
+messages, PRs, docs and code. The UI strings are still Spanish until the app is
+translated, so new UI text matches the surrounding Spanish for now.
 
 ## Commands
 
@@ -47,6 +48,14 @@ unsigned `.ipa` and asserts `default.metallib` made it into the bundle (a
 missing Metal shader library means MLX's GPU ops would crash on a real
 device — the simulator wouldn't catch that). Tag `vX.Y.Z` attaches the `.ipa`
 to a GitHub release.
+
+App Store uploads go through `.github/workflows/release.yml` (tag `v*`):
+archive + cloud-managed signing via an App Store Connect API key, so there's
+no Mac or `.p12` involved; the one-time account/secrets setup and the review
+notes are in `docs/app-store.md`. The app icon is `Faro/App/AppIcon.icon`, an
+Icon Composer bundle hand-written as plain JSON: `faro.png` is the `Fyr` +
+`Window` layers of `NuevaConversacionOscuro.json` (no `Light` halo, water or
+bugs) rendered with lottie-web; `haz.png` is the `BeamView` wedge.
 
 Real usage needs Apple Silicon (A17 Pro+/M-series) and several GB of free
 RAM per loaded model — the simulator can build and run pure-logic tests but

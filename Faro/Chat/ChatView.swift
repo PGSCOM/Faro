@@ -12,6 +12,8 @@ struct ChatView: View {
     /// Models that can be switched to without a download. Read once off
     /// the main actor — `body` re-runs on every token and this touches disk.
     @State private var quickModelIDs: [String] = []
+    /// `nil` until the disk has been read, so the notice never flashes.
+    @State private var downloadedIDs: [String]?
     // Whether the streaming reply should keep pulling the view down.
     // Cut the moment the user's finger touches the scroll view — checking
     // proximity alone never works: a token lands every few ms and yanks the
@@ -168,6 +170,7 @@ struct ChatView: View {
         let downloaded = await Task.detached(priority: .utility) {
             ModelCacheStore.downloadedIDs()
         }.value
+        downloadedIDs = downloaded
         var ids = downloaded
         if AppleFoundationEngine.isAvailable { ids.insert(AppleFoundationModel.id, at: 0) }
         let current = viewModel.conversation.modelID
@@ -191,6 +194,15 @@ struct ChatView: View {
 
     private var currentModelName: String { shortModelName(viewModel.conversation.modelID) }
 
+    /// App Store guideline 4.2.3(ii): say how big the download is before
+    /// the first message triggers it, not only once it's under way.
+    private var pendingDownload: String? {
+        let id = viewModel.conversation.modelID
+        guard let downloadedIDs, !AppleFoundationModel.isAppleFoundation(id), !downloadedIDs.contains(id) else { return nil }
+        let size = CuratedModel.all.first { $0.id == id }.map { String(format: " (%.1f GB)", $0.approxSizeGB) } ?? ""
+        return "Tu primer mensaje descargará \(currentModelName)\(size)."
+    }
+
     private var emptyState: some View {
         VStack(spacing: 18) {
             NuevaConversacionAnimationView(isPlaying: !(isCovered || showSettings || showModelBrowser || showVoice))
@@ -198,6 +210,13 @@ struct ChatView: View {
             Text("Todo ocurre en este dispositivo")
                 .font(.system(size: 16))
                 .foregroundStyle(FaroColor.ash)
+            if let pendingDownload {
+                Text(pendingDownload)
+                    .font(.footnote)
+                    .foregroundStyle(FaroColor.ash)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 32)
+            }
         }
         .padding(.bottom, 80)
     }

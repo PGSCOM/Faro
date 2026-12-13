@@ -1,0 +1,44 @@
+name: Bug report
+description: Something doesn't work as it should.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: And what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Settings → Local server
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and iOS version
+      placeholder: iPad Pro M4, iOS 26.2
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Faro version
+      description: TestFlight build number, or "built from source" with the commit.
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model in use
+      placeholder: mlx-community/Qwen3.5-2B-4bit
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or logs

@@ -68,10 +68,8 @@ Maintainers: App Store uploads are covered in [docs/app-store.md](docs/app-store
 
 ## Contributing
 
-Issues and pull requests are welcome at
-[github.com/PGSCOM/Faro](https://github.com/PGSCOM/Faro/issues). Please write
-commits, PRs and docs in English, and run `xcodegen generate` after adding or
-renaming files.
+Testing, model reports, translations and code are all welcome: see
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

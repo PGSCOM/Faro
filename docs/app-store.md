@@ -67,18 +67,17 @@ WHAT IT IS
 Faro runs open language models (MLX) entirely on the device. There are no
 accounts, no backend of our own and no IAP. Models are weights (data), not
 executable code: they are downloaded from Hugging Face and run by the MLX
-engine bundled in the binary. The interface is in Spanish.
+engine bundled in the binary.
 
 HOW TO TEST IT
 1. Open the app. The empty screen says the first message will download the
    default model (Qwen 3.5 · 2B, 1.7 GB); send a message and it answers as
    soon as the download finishes.
-2. Faster: model menu (top bar) → "Descargar otro modelo" (download another
-   model) → "Qwen 3.5 · 0.8B" (0.6 GB), or Apple's model if the device has
+2. Faster: model menu (top bar) → "Download another model" → "Qwen 3.5 · 0.8B" (0.6 GB), or Apple's model if the device has
    Apple Intelligence (no download).
 3. Voice mode: waveform button in the top bar (asks for microphone and speech
    recognition).
-4. Local server (optional): Configuración (Settings) → Servidor local. Exposes
+4. Local server (optional): Settings → Local server. Exposes
    a token-protected, OpenAI-compatible API on the local network so the user's
    own devices can use the model. Off at launch.
 5. MCP tools (optional): users add their own MCP servers; none ship

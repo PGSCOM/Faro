@@ -2,6 +2,7 @@ name: Faro
 
 options:
   bundleIdPrefix: app.faro
+  developmentLanguage: en
   deploymentTarget:
     iOS: "26.0"
   createIntermediateGroups: true
@@ -85,6 +86,9 @@ targets:
       path: Generated/Info.plist
       properties:
         CFBundleDisplayName: Faro
+        CFBundleDevelopmentRegion: en
+        # Translations of the usage descriptions below live in
+        # Faro/Localization/<lang>.lproj/InfoPlist.strings.
         UILaunchScreen: {}
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
@@ -101,16 +105,16 @@ targets:
           - UIInterfaceOrientationLandscapeRight
         ITSAppUsesNonExemptEncryption: false
         NSLocalNetworkUsageDescription: >-
-          Faro puede anunciar su servidor local para que otros dispositivos de tu
-          red lo encuentren.
+          Faro can advertise its local server so other devices on your network
+          can find it.
         NSBonjourServices:
           - _faro._tcp
         NSPhotoLibraryUsageDescription: >-
-          Faro necesita acceso a tus fotos para analizarlas con modelos de visión.
+          Faro needs access to your photos to analyze them with vision models.
         NSMicrophoneUsageDescription: >-
-          Faro necesita el micrófono para el modo de conversación por voz.
+          Faro needs the microphone for voice conversation mode.
         NSSpeechRecognitionUsageDescription: >-
-          Faro transcribe tu voz en el dispositivo para el modo de conversación.
+          Faro transcribes your voice for voice conversation mode.
     entitlements:
       path: Generated/Faro.entitlements
       properties:

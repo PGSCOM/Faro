@@ -7,9 +7,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Faro: an iOS app that runs MLX language models locally on-device (any Hugging
 Face repo, not a closed catalog), exposes an OpenAI-compatible HTTP server so
 other devices on the LAN can use the phone's model, and includes an MCP
-client so the local model can call tools. Write everything new in English: commit
-messages, PRs, docs and code. The UI strings are still Spanish until the app is
-translated, so new UI text matches the surrounding Spanish for now.
+client so the local model can call tools. Write everything in English: commit
+messages, PRs, docs, code and UI strings. Translations live in
+`Faro/Localization/<lang>.lproj/*.strings` (Spanish is the first).
 
 ## Commands
 
@@ -54,12 +54,31 @@ archive + cloud-managed signing via an App Store Connect API key, so there's
 no Mac or `.p12` involved; the one-time account/secrets setup and the review
 notes are in `docs/app-store.md`. The app icon is `Faro/App/AppIcon.icon`, an
 Icon Composer bundle hand-written as plain JSON: `faro.png` is the `Fyr` +
-`Window` layers of `NuevaConversacionOscuro.json` (no `Light` halo, water or
+`Window` layers of `NewConversationDark.json` (no `Light` halo, water or
 bugs) rendered with lottie-web; `haz.png` is the `BeamView` wedge.
 
 Real usage needs Apple Silicon (A17 Pro+/M-series) and several GB of free
 RAM per loaded model — the simulator can build and run pure-logic tests but
 can't meaningfully exercise MLX inference.
+
+## Localization
+
+English is the development language and the source of every key. A string
+literal handed straight to a SwiftUI view (`Text("…")`, `Button("…")`,
+`.navigationTitle("…")`…) is localized by SwiftUI; any other user-facing
+`String` (ternaries, enum labels, errors, helpers that take `String`) must be
+`String(localized: "…")`. Text only the model reads (system prompt pieces,
+transcript labels, attachment headers) stays plain English, not localized.
+
+After adding or changing UI text, run `python3 scripts/strings.py`: it scans
+the sources and regenerates `en.lproj/Localizable.strings`, the base file
+translators work from. CI runs it with `--check`, which fails on a stale base
+file or a translation whose placeholders don't match English. It writes every
+interpolation as `%@`, so only interpolate `String`s into localized text
+(`\(count.formatted())`, never `\(count)`): SwiftUI builds an `Int` into the
+key as `%lld`, which would miss the translation and silently show English.
+`InfoPlist.strings` (permission prompts) and `AppShortcuts.strings` (Siri
+phrases, `${applicationName}` placeholders) are maintained by hand.
 
 ## Architecture
 

@@ -48,7 +48,7 @@ final class Conversation {
     /// shouldn't take its chat history down with it.
     var project: Project?
 
-    init(title: String = "Nueva conversación", modelID: String, systemPrompt: String = "") {
+    init(title: String = String(localized: "New conversation"), modelID: String, systemPrompt: String = "") {
         id = UUID()
         self.title = title
         self.modelID = modelID

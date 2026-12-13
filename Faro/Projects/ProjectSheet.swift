@@ -15,8 +15,8 @@ struct ProjectSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Nombre") {
-                    TextField("Nombre del proyecto", text: $project.name)
+                Section("Name") {
+                    TextField("Project name", text: $project.name)
                 }
 
                 Section {
@@ -24,14 +24,14 @@ struct ProjectSheet: View {
                         .frame(minHeight: 100)
                         .font(.body)
                 } header: {
-                    Text("Instrucciones")
+                    Text("Instructions")
                 } footer: {
-                    Text("Se añaden al principio de cada conversación del proyecto.")
+                    Text("Added at the start of every conversation in the project.")
                 }
 
                 Section {
                     if project.documents.isEmpty {
-                        Text("Sin documentos todavía.")
+                        Text("No documents yet.")
                             .font(.footnote)
                             .foregroundStyle(FaroColor.ash)
                     }
@@ -46,9 +46,9 @@ struct ProjectSheet: View {
                     .onDelete { offsets in
                         project.documents.remove(atOffsets: offsets)
                     }
-                    Button("Añadir archivo") { showFileImporter = true }
+                    Button("Add file") { showFileImporter = true }
                 } header: {
-                    Text("Conocimiento")
+                    Text("Knowledge")
                 } footer: {
                     knowledgeFooter
                 }
@@ -56,11 +56,11 @@ struct ProjectSheet: View {
             .scrollContentBackground(.hidden)
             .background(FaroColor.ink)
             .tint(FaroColor.lamp)
-            .navigationTitle(project.name.isEmpty ? "Proyecto" : project.name)
+            .navigationTitle(project.name.isEmpty ? String(localized: "Project") : project.name)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Listo") { dismiss() }
+                    Button("Done") { dismiss() }
                 }
             }
             // Edits land on the project as they're made, so any way out —
@@ -76,10 +76,10 @@ struct ProjectSheet: View {
                 onCompletion: handlePickedFiles
             )
             .alert(
-                "No se pudo añadir el archivo",
+                "Couldn't add the file",
                 isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })
             ) {
-                Button("Aceptar", role: .cancel) {}
+                Button("OK", role: .cancel) {}
             } message: {
                 Text(errorMessage ?? "")
             }
@@ -87,14 +87,14 @@ struct ProjectSheet: View {
     }
 
     private func documentCaption(for document: ProjectDocument) -> String {
-        let count = "\(document.text.count) caracteres"
-        return document.wasTruncated ? count + " · truncado" : count
+        let count = String(localized: "Characters: \(document.text.count.formatted())")
+        return document.wasTruncated ? count + " · " + String(localized: "truncated") : count
     }
 
     private var knowledgeFooter: some View {
         let count = project.knowledgeCharacterCount
         let limit = Project.knowledgeCharacterLimit
-        return Text("\(count.formatted()) de \(limit.formatted()) caracteres")
+        return Text("Characters: \(count.formatted()) of \(limit.formatted())")
             .foregroundStyle(count > limit ? FaroColor.error : FaroColor.ash)
     }
 

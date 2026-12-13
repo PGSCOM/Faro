@@ -15,6 +15,15 @@ env:
   HOMEBREW_NO_AUTO_UPDATE: "1"
 
 jobs:
+  # Cheap and fast, so a stale base strings file or a translation that
+  # breaks a placeholder fails before the macOS jobs even start.
+  strings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/strings.py --check
+
   build:
     runs-on: macos-26
     timeout-minutes: 90

@@ -60,13 +60,13 @@ struct RootView: View {
         ZStack {
             FaroColor.ink.ignoresSafeArea()
             VStack(spacing: 8) {
-                NuevaConversacionAnimationView(isPlaying: !showSettings)
+                NewConversationAnimationView(isPlaying: !showSettings)
                     .frame(width: 220, height: 220)
                 Text("Faro")
                     .font(.system(size: 34, weight: .regular, design: .serif))
                     .foregroundStyle(FaroColor.bone)
                 Button { createConversation(in: nil) } label: {
-                    Text("Nueva conversación")
+                    Text("New conversation")
                         .font(.footnote.weight(.medium))
                         .foregroundStyle(FaroColor.ink)
                         .padding(.horizontal, 18)

@@ -77,8 +77,8 @@ enum VoiceSettings {
     /// tinted chip per row is exactly the component-kit look to avoid.
     static func qualityLabel(_ quality: AVSpeechSynthesisVoiceQuality) -> String {
         switch quality.rawValue {
-        case 3...: " · Premium"
-        case 2: " · Mejorada"
+        case 3...: " · " + String(localized: "Premium")
+        case 2: " · " + String(localized: "Enhanced")
         default: ""
         }
     }

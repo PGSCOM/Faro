@@ -1,0 +1,4 @@
+"NSLocalNetworkUsageDescription" = "Faro puede anunciar su servidor local para que otros dispositivos de tu red lo encuentren.";
+"NSPhotoLibraryUsageDescription" = "Faro necesita acceso a tus fotos para analizarlas con modelos de visión.";
+"NSMicrophoneUsageDescription" = "Faro necesita el micrófono para el modo de conversación por voz.";
+"NSSpeechRecognitionUsageDescription" = "Faro transcribe tu voz para el modo de conversación por voz.";

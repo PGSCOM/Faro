@@ -18,7 +18,7 @@ struct ArtifactCard: View {
                         .font(.footnote.weight(.medium))
                         .foregroundStyle(FaroColor.bone)
                         .lineLimit(1)
-                    Text("\(artifact.language.isEmpty ? "texto" : artifact.language) · \(artifact.lineCount) líneas")
+                    Text(subtitle)
                         .font(.caption)
                         .foregroundStyle(FaroColor.ash)
                 }
@@ -35,6 +35,11 @@ struct ArtifactCard: View {
         .sheet(isPresented: $showSheet) {
             ArtifactSheet(artifact: artifact)
         }
+    }
+
+    private var subtitle: String {
+        let language = artifact.language.isEmpty ? String(localized: "text") : artifact.language
+        return String(localized: "\(language) · Lines: \(artifact.lineCount.formatted())")
     }
 
     private var icon: String {
@@ -75,13 +80,13 @@ private struct ArtifactSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cerrar") { dismiss() }
+                    Button("Close") { dismiss() }
                 }
                 if artifact.isPreviewable {
                     ToolbarItem(placement: .principal) {
                         Picker("", selection: $tab) {
-                            Text("Vista previa").tag(Tab.preview)
-                            Text("Código").tag(Tab.code)
+                            Text("Preview").tag(Tab.preview)
+                            Text("Code").tag(Tab.code)
                         }
                         .pickerStyle(.segmented)
                     }
@@ -92,13 +97,13 @@ private struct ArtifactSheet: View {
                     } label: {
                         Image(systemName: "doc.on.doc")
                     }
-                    .accessibilityLabel("Copiar")
+                    .accessibilityLabel("Copy")
 
                     if let fileURL {
                         ShareLink(item: fileURL) {
                             Image(systemName: "square.and.arrow.up")
                         }
-                        .accessibilityLabel("Compartir")
+                        .accessibilityLabel("Share")
                     }
                 }
             }

@@ -10,23 +10,23 @@ struct AskFaroIntent: AppIntent {
     // Computed, not stored: a `static var` holding a literal is flagged
     // under Swift 6 strict concurrency as unsynchronized global mutable
     // state, even though it never actually changes.
-    static var title: LocalizedStringResource { "Preguntar a Faro" }
+    static var title: LocalizedStringResource { "Ask Faro" }
     static var description: IntentDescription {
-        IntentDescription("Envía una pregunta a un modelo de IA que corre en este dispositivo, sin conexión.")
+        IntentDescription("Sends a question to an AI model running on this device, offline.")
     }
     static var openAppWhenRun: Bool { true }
 
-    @Parameter(title: "Pregunta")
+    @Parameter(title: "Question")
     var prompt: String
 
-    @Parameter(title: "Modelo")
+    @Parameter(title: "Model")
     var modelID: String?
 
-    @Parameter(title: "Instrucciones del sistema")
+    @Parameter(title: "System instructions")
     var systemPrompt: String?
 
     static var parameterSummary: some ParameterSummary {
-        Summary("Preguntar a Faro: \(\.$prompt)")
+        Summary("Ask Faro: \(\.$prompt)")
     }
 
     func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
@@ -82,10 +82,11 @@ struct FaroShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: AskFaroIntent(),
             phrases: [
-                "Pregunta a \(.applicationName)",
-                "Pregúntale a \(.applicationName)"
+                // Translations live in <lang>.lproj/AppShortcuts.strings.
+                "Ask \(.applicationName)",
+                "Ask \(.applicationName) a question"
             ],
-            shortTitle: "Preguntar",
+            shortTitle: "Ask",
             systemImageName: "sparkles"
         )
     }

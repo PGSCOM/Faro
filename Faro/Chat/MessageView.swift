@@ -27,13 +27,13 @@ struct MessageView: View {
                             Button {
                                 UIPasteboard.general.string = message.content
                             } label: {
-                                Label("Copiar", systemImage: "doc.on.doc")
+                                Label("Copy", systemImage: "doc.on.doc")
                             }
                             if !viewModel.isGenerating {
                                 Button {
                                     viewModel.beginEditing(message)
                                 } label: {
-                                    Label("Editar", systemImage: "pencil")
+                                    Label("Edit", systemImage: "pencil")
                                 }
                             }
                         }
@@ -182,10 +182,10 @@ private struct TurnStatusLine: View {
 
     private var label: String {
         switch turn.phase {
-        case .preparing: "Preparando el modelo…"
-        case .thinking: "Pensando…"
-        case .usingTool: "Usando herramienta…"
-        case .writing: "Escribiendo…"
+        case .preparing: String(localized: "Preparing the model…")
+        case .thinking: String(localized: "Thinking…")
+        case .usingTool: String(localized: "Using a tool…")
+        case .writing: String(localized: "Writing…")
         case .idle: ""
         }
     }
@@ -213,17 +213,17 @@ private struct AssistantActionRow: View {
                     .foregroundStyle(copied ? FaroColor.lamp : FaroColor.ash)
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(copied ? "Copiado" : "Copiar el mensaje")
+            .accessibilityLabel(copied ? String(localized: "Copied") : String(localized: "Copy the message"))
 
             if !viewModel.isGenerating {
                 Menu {
                     Button {
                         viewModel.regenerate(message)
                     } label: {
-                        Label("Relanzar", systemImage: "arrow.clockwise")
+                        Label("Regenerate", systemImage: "arrow.clockwise")
                     }
                     if !otherModels.isEmpty {
-                        Section("Relanzar con") {
+                        Section("Regenerate with") {
                             ForEach(otherModels, id: \.self) { id in
                                 Button(shortModelName(id)) {
                                     viewModel.regenerate(message, with: id)
@@ -236,7 +236,7 @@ private struct AssistantActionRow: View {
                         .font(.system(size: 13, weight: .medium))
                         .foregroundStyle(FaroColor.ash)
                 }
-                .accessibilityLabel("Relanzar la respuesta")
+                .accessibilityLabel("Regenerate the reply")
             }
 
             if siblings.count > 1 {
@@ -294,12 +294,12 @@ private struct BranchSwitcher: View {
             }
             .buttonStyle(.plain)
             .disabled(disabled || index == 0)
-            .accessibilityLabel("Versión anterior")
+            .accessibilityLabel("Previous version")
 
             Text("\(index + 1)/\(count)")
                 .font(.footnote)
                 .monospacedDigit()
-                .accessibilityLabel("Versión \(index + 1) de \(count)")
+                .accessibilityLabel("Version \((index + 1).formatted()) of \(count.formatted())")
 
             Button { select(1) } label: {
                 Image(systemName: "chevron.right")
@@ -307,7 +307,7 @@ private struct BranchSwitcher: View {
             }
             .buttonStyle(.plain)
             .disabled(disabled || index == count - 1)
-            .accessibilityLabel("Versión siguiente")
+            .accessibilityLabel("Next version")
         }
         .foregroundStyle(FaroColor.ash)
         .opacity(disabled ? 0.5 : 1)
@@ -399,7 +399,7 @@ struct ReasoningCard: View {
                 headerRow
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(expanded ? "Ocultar el razonamiento" : "Mostrar el razonamiento")
+            .accessibilityLabel(expanded ? String(localized: "Hide the reasoning") : String(localized: "Show the reasoning"))
         } else {
             headerRow
         }
@@ -442,18 +442,18 @@ struct ReasoningCard: View {
     }
 
     private var title: String {
-        isLive ? "Pensando…" : Self.durationLabel(seconds)
+        isLive ? String(localized: "Thinking…") : Self.durationLabel(seconds)
     }
 
     // Pure functions with no view state — `nonisolated` so the tests (and
     // any other non-MainActor caller) can call them synchronously instead
     // of inheriting `@MainActor` from `ReasoningCard: View`.
     nonisolated static func durationLabel(_ seconds: Double?) -> String {
-        guard let seconds, seconds >= 1 else { return "Pensamientos" }
+        guard let seconds, seconds >= 1 else { return String(localized: "Thoughts") }
         let whole = Int(seconds)
         return whole < 60
-            ? "Razonó durante \(Int(seconds.rounded())) s"
-            : "Razonó durante \(whole / 60) min \(whole % 60) s"
+            ? String(localized: "Thought for \(Int(seconds.rounded()).formatted()) s")
+            : String(localized: "Thought for \((whole / 60).formatted()) min \((whole % 60).formatted()) s")
     }
 
     nonisolated static func elapsedLabel(since start: Date, at date: Date) -> String {
@@ -491,7 +491,7 @@ private struct ToolCallCard: View {
             }
             if expanded {
                 if let arguments = call.arguments {
-                    detailSection(title: "Solicitud", content: arguments)
+                    detailSection(title: String(localized: "Request"), content: arguments)
                 }
                 if let detail {
                     detailSection(title: detailTitle, content: detail)
@@ -515,8 +515,8 @@ private struct ToolCallCard: View {
     }
 
     private var detailTitle: String {
-        if case .failed = call.status { return "Error" }
-        return "Respuesta"
+        if case .failed = call.status { return String(localized: "Error") }
+        return String(localized: "Response")
     }
 
     private func detailSection(title: String, content: String) -> some View {
@@ -541,7 +541,7 @@ private struct ToolCallCard: View {
                 headerRow
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(expanded ? "Ocultar la llamada" : "Mostrar la llamada")
+            .accessibilityLabel(expanded ? String(localized: "Hide the call") : String(localized: "Show the call"))
         } else {
             headerRow
         }
@@ -591,13 +591,13 @@ private struct ToolCallCard: View {
         }
     }
 
-    private var label: String { call.isSkill ? "Skill: \(call.name)" : call.name }
+    private var label: String { call.isSkill ? String(localized: "Skill: \(call.name)") : call.name }
 
     private var title: String {
         switch call.status {
-        case .running: "Llamando a \(label)…"
+        case .running: String(localized: "Calling \(label)…")
         case .succeeded: label
-        case .failed: "\(label) falló"
+        case .failed: String(localized: "\(label) failed")
         }
     }
 
@@ -657,7 +657,7 @@ private struct UserBubble: View {
                 .faroCard()
 
             if message.content.count > Self.previewLimit {
-                Button(expanded ? "Mostrar menos" : "Mostrar todo") {
+                Button(expanded ? String(localized: "Show less") : String(localized: "Show all")) {
                     expanded.toggle()
                 }
                 .font(.caption)

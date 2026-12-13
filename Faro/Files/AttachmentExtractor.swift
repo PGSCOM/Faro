@@ -24,8 +24,8 @@ enum AttachmentExtractor {
 
         var errorDescription: String? {
             switch self {
-            case .unreadablePDF: return "No se pudo leer el PDF."
-            case .unreadableText: return "No se pudo leer el archivo como texto."
+            case .unreadablePDF: return String(localized: "Couldn't read the PDF.")
+            case .unreadableText: return String(localized: "Couldn't read the file as text.")
             }
         }
     }

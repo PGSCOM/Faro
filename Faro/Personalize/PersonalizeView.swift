@@ -11,42 +11,42 @@ struct PersonalizeView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Cómo te llamas") {
-                    TextField("Nombre", text: $name)
+                Section("Your name") {
+                    TextField("Name", text: $name)
                         .foregroundStyle(FaroColor.bone)
                 }
                 Section {
-                    TextField("A qué te dedicas", text: $context, axis: .vertical)
+                    TextField("What you do", text: $context, axis: .vertical)
                         .lineLimit(2...5)
                         .foregroundStyle(FaroColor.bone)
                 } header: {
-                    Text("Contexto")
+                    Text("Context")
                 }
                 Section {
-                    TextField("Qué debe tener en cuenta Faro al responder", text: $preferences, axis: .vertical)
+                    TextField("What Faro should keep in mind when replying", text: $preferences, axis: .vertical)
                         .lineLimit(2...5)
                         .foregroundStyle(FaroColor.bone)
                 } header: {
-                    Text("Preferencias")
+                    Text("Preferences")
                 }
                 Section {
-                    Picker("Estilo de respuesta", selection: $style) {
+                    Picker("Reply style", selection: $style) {
                         ForEach(ResponseStyle.allCases, id: \.self) { style in
                             Text(style.label).tag(style)
                         }
                     }
                 } footer: {
-                    Text("Cada conversación puede cambiarlo por su cuenta.")
+                    Text("Each conversation can change its own.")
                 }
             }
             .scrollContentBackground(.hidden)
             .background(FaroColor.ink)
             .tint(FaroColor.lamp)
-            .navigationTitle("Personalización")
+            .navigationTitle("Personalization")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cerrar") { dismiss() }
+                    Button("Close") { dismiss() }
                 }
             }
             // Written back on the way out rather than on every keystroke,

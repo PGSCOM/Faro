@@ -28,12 +28,12 @@ struct ConversationListView: View {
             if projects.isEmpty {
                 looseConversationRows
             } else {
-                Section("Proyectos") {
+                Section("Projects") {
                     ForEach(projects) { project in
                         projectRow(project)
                     }
                 }
-                Section("Conversaciones") {
+                Section("Conversations") {
                     looseConversationRows
                 }
             }
@@ -50,7 +50,7 @@ struct ConversationListView: View {
                 } label: {
                     Image(systemName: "gearshape")
                 }
-                .accessibilityLabel("Configuración")
+                .accessibilityLabel("Settings")
             }
             ToolbarItem {
                 Button {
@@ -58,13 +58,13 @@ struct ConversationListView: View {
                 } label: {
                     Image(systemName: "folder.badge.plus")
                 }
-                .accessibilityLabel("Nuevo proyecto")
+                .accessibilityLabel("New project")
             }
             ToolbarItem {
                 Button { onNew(nil) } label: {
                     Image(systemName: "square.and.pencil")
                 }
-                .accessibilityLabel("Nueva conversación")
+                .accessibilityLabel("New conversation")
             }
         }
         .sheet(isPresented: $showSettings) {
@@ -74,20 +74,20 @@ struct ConversationListView: View {
             ProjectSheet(project: project)
         }
         .alert(
-            "Renombrar conversación",
+            "Rename conversation",
             isPresented: Binding(
                 get: { renaming != nil },
                 set: { if !$0 { renaming = nil } }
             )
         ) {
-            TextField("Título", text: $newTitle)
-            Button("Guardar") { commitRename() }
-            Button("Cancelar", role: .cancel) { renaming = nil }
+            TextField("Title", text: $newTitle)
+            Button("Save") { commitRename() }
+            Button("Cancel", role: .cancel) { renaming = nil }
         }
-        .alert("Nuevo proyecto", isPresented: $showNewProjectAlert) {
-            TextField("Nombre", text: $newProjectName)
-            Button("Crear") { commitNewProject() }
-            Button("Cancelar", role: .cancel) { newProjectName = "" }
+        .alert("New project", isPresented: $showNewProjectAlert) {
+            TextField("Name", text: $newProjectName)
+            Button("Create") { commitNewProject() }
+            Button("Cancel", role: .cancel) { newProjectName = "" }
         }
     }
 
@@ -95,7 +95,7 @@ struct ConversationListView: View {
     private var looseConversationRows: some View {
         let loose = conversations.filter { $0.project == nil }
         if loose.isEmpty && projects.isEmpty {
-            Text("Todavía no hay conversaciones.")
+            Text("No conversations yet.")
                 .font(.footnote)
                 .foregroundStyle(FaroColor.ash)
                 .listRowBackground(Color.clear)
@@ -119,19 +119,19 @@ struct ConversationListView: View {
                 Text(project.name)
                     .foregroundStyle(FaroColor.bone)
                     .lineLimit(1)
-                Text(members.count == 1 ? "1 conversación" : "\(members.count) conversaciones")
+                Text(members.count == 1 ? String(localized: "1 conversation") : String(localized: "\(members.count.formatted()) conversations"))
                     .font(.caption)
                     .foregroundStyle(FaroColor.ash)
             }
             .contextMenu {
                 Button { editingProject = project } label: {
-                    Label("Editar", systemImage: "pencil")
+                    Label("Edit", systemImage: "pencil")
                 }
                 Button { onNew(project) } label: {
-                    Label("Nueva conversación", systemImage: "plus")
+                    Label("New conversation", systemImage: "plus")
                 }
                 Button(role: .destructive) { onDeleteProject(project) } label: {
-                    Label("Eliminar", systemImage: "trash")
+                    Label("Delete", systemImage: "trash")
                 }
             }
         }
@@ -152,24 +152,24 @@ struct ConversationListView: View {
                 newTitle = conversation.title
                 renaming = conversation
             } label: {
-                Label("Renombrar", systemImage: "pencil")
+                Label("Rename", systemImage: "pencil")
             }
             if !projects.isEmpty {
                 Menu {
                     if conversation.project != nil {
-                        Button("Ninguno") { move(conversation, to: nil) }
+                        Button("None") { move(conversation, to: nil) }
                     }
                     ForEach(projects) { project in
                         Button(project.name) { move(conversation, to: project) }
                     }
                 } label: {
-                    Label("Mover a proyecto", systemImage: "folder")
+                    Label("Move to project", systemImage: "folder")
                 }
             }
             Button(role: .destructive) {
                 onDelete(conversation)
             } label: {
-                Label("Eliminar", systemImage: "trash")
+                Label("Delete", systemImage: "trash")
             }
         }
     }

@@ -55,7 +55,7 @@ final class VoiceSession: NSObject {
         guard state == .idle else { return }
         guard let recognizer = SFSpeechRecognizer(locale: VoiceSettings.recognitionLocale),
               recognizer.isAvailable else {
-            errorMessage = "El reconocimiento de voz no está disponible en este idioma."
+            errorMessage = String(localized: "Speech recognition isn't available for this language.")
             return
         }
         self.recognizer = recognizer

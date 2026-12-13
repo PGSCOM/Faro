@@ -1,0 +1,5 @@
+/* Usage descriptions shown in iOS permission prompts. Keep in sync with project.yml. */
+"NSLocalNetworkUsageDescription" = "Faro can advertise its local server so other devices on your network can find it.";
+"NSPhotoLibraryUsageDescription" = "Faro needs access to your photos to analyze them with vision models.";
+"NSMicrophoneUsageDescription" = "Faro needs the microphone for voice conversation mode.";
+"NSSpeechRecognitionUsageDescription" = "Faro transcribes your voice for voice conversation mode.";

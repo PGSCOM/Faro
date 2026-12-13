@@ -95,7 +95,7 @@ private struct CodeBlockView: View {
                         .foregroundStyle(FaroColor.ash)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Copiar código")
+                .accessibilityLabel("Copy code")
             }
             Text(highlighted ?? text)
                 .font(.system(.footnote, design: .monospaced))

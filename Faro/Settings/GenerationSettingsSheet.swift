@@ -13,47 +13,47 @@ struct GenerationSettingsSheet: View {
                     TextEditor(text: $conversation.systemPrompt)
                         .frame(minHeight: 100)
                         .font(.body)
-                    Button("Usar como predeterminado para conversaciones nuevas") {
+                    Button("Use as default for new conversations") {
                         AppSettings.defaultSystemPrompt = conversation.systemPrompt
                     }
                     .font(.footnote)
                 } header: {
-                    Text("Prompt del sistema")
+                    Text("System prompt")
                 } footer: {
-                    Text("Se aplica desde el siguiente mensaje de esta conversación.")
+                    Text("Applies from the next message in this conversation.")
                 }
 
                 Section {
-                    Toggle("Personalizar generación", isOn: $conversation.useCustomGeneration)
+                    Toggle("Customize generation", isOn: $conversation.useCustomGeneration)
                 } footer: {
-                    Text("Los valores recomendados funcionan bien para la mayoría de modelos.")
+                    Text("The recommended values work well for most models.")
                 }
 
                 if conversation.useCustomGeneration {
-                    Section("Avanzado") {
-                        LabeledSlider(title: "Temperatura", value: $conversation.customTemperature, range: 0...2)
+                    Section("Advanced") {
+                        LabeledSlider(title: String(localized: "Temperature"), value: $conversation.customTemperature, range: 0...2)
                         LabeledSlider(title: "Top-P", value: $conversation.customTopP, range: 0...1)
-                        Stepper("Top-K: \(conversation.customTopK)", value: $conversation.customTopK, in: 0...200)
+                        Stepper("Top-K: \(conversation.customTopK.formatted())", value: $conversation.customTopK, in: 0...200)
                         LabeledSlider(title: "Min-P", value: $conversation.customMinP, range: 0...1)
                         LabeledSlider(
-                            title: "Penalización de repetición",
+                            title: String(localized: "Repetition penalty"),
                             value: $conversation.customRepetitionPenalty, range: 0...2
                         )
                         Stepper(
-                            "Máx. tokens: \(conversation.customMaxTokens)",
+                            "Max tokens: \(conversation.customMaxTokens.formatted())",
                             value: $conversation.customMaxTokens, in: 64...8192, step: 64
                         )
-                        Button("Restaurar recomendados", role: .destructive) {
+                        Button("Restore recommended", role: .destructive) {
                             conversation.resetGenerationSettings()
                         }
                     }
                 }
             }
-            .navigationTitle("Personalización")
+            .navigationTitle("Generation")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Listo") { dismiss() }
+                    Button("Done") { dismiss() }
                 }
             }
             // Edits land on the conversation as they're made, so any way

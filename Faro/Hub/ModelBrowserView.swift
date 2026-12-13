@@ -31,16 +31,16 @@ struct ModelBrowserView: View {
                         onSelect: { select(AppleFoundationModel.id) }
                     )
                 } header: {
-                    Text("Sistema")
+                    Text("System")
                 } footer: {
                     Text(appleIsAvailable
-                         ? "Ya está en el dispositivo: no ocupa espacio ni hay que descargarlo. Solo texto."
-                         : "Requiere Apple Intelligence activado en Ajustes.")
+                         ? String(localized: "Already on the device: takes no space and needs no download. Text only.")
+                         : String(localized: "Requires Apple Intelligence to be turned on in Settings."))
                 }
 
                 Section {
                     if downloaded.isEmpty {
-                        Text("Ningún modelo descargado todavía.")
+                        Text("No models downloaded yet.")
                             .font(.footnote)
                             .foregroundStyle(FaroColor.ash)
                     }
@@ -56,21 +56,21 @@ struct ModelBrowserView: View {
                         )
                     }
                 } header: {
-                    Text("En este dispositivo")
+                    Text("On this device")
                 } footer: {
                     if !downloaded.isEmpty {
                         HStack {
-                            Text("Almacenamiento usado: \(totalDownloadedBytes.formatted(.byteCount(style: .memory)))")
+                            Text("Storage used: \(totalDownloadedBytes.formatted(.byteCount(style: .memory)))")
                             Spacer(minLength: 8)
                             if downloaded.contains(where: { $0.id != currentModelID }) {
-                                Button("Eliminar todos") { pendingDeleteAll = true }
+                                Button("Delete all") { pendingDeleteAll = true }
                                     .foregroundStyle(FaroColor.error)
                             }
                         }
                     }
                 }
 
-                Section("Explorar familias") {
+                Section("Browse families") {
                     ForEach(CuratedModel.families) { family in
                         NavigationLink {
                             familyModels(family)
@@ -78,7 +78,7 @@ struct ModelBrowserView: View {
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(family.title)
                                     .foregroundStyle(FaroColor.bone)
-                                Text("\(family.models.count) variantes · \(downloadedCount(in: family)) descargadas")
+                                Text("Variants: \(family.models.count.formatted()) · Downloaded: \(downloadedCount(in: family).formatted())")
                                     .font(.caption)
                                     .foregroundStyle(FaroColor.ash)
                             }
@@ -86,8 +86,8 @@ struct ModelBrowserView: View {
                     }
                 }
 
-                Section("Buscar en Hugging Face") {
-                    TextField("Nombre del modelo", text: $query)
+                Section("Search Hugging Face") {
+                    TextField("Model name", text: $query)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                     if isSearching {
@@ -97,7 +97,7 @@ struct ModelBrowserView: View {
                             .font(.caption)
                             .foregroundStyle(FaroColor.error)
                     } else if !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, results.isEmpty {
-                        Text("Sin resultados.")
+                        Text("No results.")
                             .font(.footnote)
                             .foregroundStyle(FaroColor.ash)
                     }
@@ -105,7 +105,7 @@ struct ModelBrowserView: View {
                         ModelRow(
                             id: result.id,
                             title: result.id,
-                            subtitle: "\(result.downloads.formatted()) descargas",
+                            subtitle: String(localized: "Downloads: \(result.downloads.formatted())"),
                             isSelected: result.id == currentModelID,
                             isDownloaded: downloadedIDs.contains(result.id),
                             coordinator: coordinator,
@@ -117,10 +117,10 @@ struct ModelBrowserView: View {
             .listStyle(.insetGrouped)
             .scrollContentBackground(.hidden)
             .background(FaroColor.ink)
-            .navigationTitle("Modelos")
+            .navigationTitle("Models")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cerrar") { dismiss() }
+                    Button("Close") { dismiss() }
                 }
             }
             // Re-scans on appear, and again when a download starts or
@@ -130,34 +130,34 @@ struct ModelBrowserView: View {
             .task { appleIsAvailable = AppleFoundationEngine.isAvailable }
             .task(id: query) { await runSearch() }
             .confirmationDialog(
-                pendingDeletion.map { "¿Borrar \(displayName(for: $0.id))?" } ?? "",
+                pendingDeletion.map { String(localized: "Delete \(displayName(for: $0.id))?") } ?? "",
                 isPresented: Binding(
                     get: { pendingDeletion != nil },
                     set: { if !$0 { pendingDeletion = nil } }
                 ),
                 titleVisibility: .visible
             ) {
-                Button("Borrar del dispositivo", role: .destructive) {
+                Button("Delete from device", role: .destructive) {
                     if let model = pendingDeletion { delete(model.id) }
                     pendingDeletion = nil
                 }
-                Button("Cancelar", role: .cancel) { pendingDeletion = nil }
+                Button("Cancel", role: .cancel) { pendingDeletion = nil }
             } message: {
                 if let model = pendingDeletion {
-                    Text("Se liberarán \(model.sizeBytes.formatted(.byteCount(style: .memory))). Habrá que descargarlo otra vez para usarlo.")
+                    Text("This frees \(model.sizeBytes.formatted(.byteCount(style: .memory))). You'll have to download it again to use it.")
                 }
             }
             .confirmationDialog(
-                "¿Eliminar todos los modelos descargados?",
+                "Delete all downloaded models?",
                 isPresented: $pendingDeleteAll,
                 titleVisibility: .visible
             ) {
-                Button("Eliminar todos", role: .destructive) { deleteAll() }
-                Button("Cancelar", role: .cancel) { pendingDeleteAll = false }
+                Button("Delete all", role: .destructive) { deleteAll() }
+                Button("Cancel", role: .cancel) { pendingDeleteAll = false }
             } message: {
                 Text(deletableBytes == totalDownloadedBytes
-                     ? "Se liberarán \(deletableBytes.formatted(.byteCount(style: .memory)))."
-                     : "Se liberarán \(deletableBytes.formatted(.byteCount(style: .memory))). El modelo en uso se conserva.")
+                     ? String(localized: "This frees \(deletableBytes.formatted(.byteCount(style: .memory))).")
+                     : String(localized: "This frees \(deletableBytes.formatted(.byteCount(style: .memory))). The model in use is kept."))
             }
         }
     }
@@ -234,7 +234,7 @@ struct ModelBrowserView: View {
                     )
                 }
             } footer: {
-                Text("El tamaño indicado es el de los archivos. El uso real de memoria también depende del contexto y de la generación.")
+                Text("Sizes are file sizes. Actual memory use also depends on the context and the generation.")
             }
         }
         .listStyle(.insetGrouped)
@@ -246,9 +246,9 @@ struct ModelBrowserView: View {
 
     private func subtitle(for model: CuratedModel) -> String {
         var parts = [String(format: "%.1f GB", model.approxSizeGB)]
-        if model.isVision { parts.append("Visión") }
-        if model.supportsReasoning { parts.append("Razona") }
-        if model.isRecommended { parts.append("Recomendado") }
+        if model.isVision { parts.append(String(localized: "Vision")) }
+        if model.supportsReasoning { parts.append(String(localized: "Reasoning")) }
+        if model.isRecommended { parts.append(String(localized: "Recommended")) }
         return parts.joined(separator: " · ")
     }
 
@@ -317,7 +317,7 @@ private struct DownloadedModelRow: View {
                         .foregroundStyle(FaroColor.error)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Borrar \(title)")
+                .accessibilityLabel("Delete \(title)")
             }
         }
     }
@@ -393,7 +393,7 @@ private struct ModelRow: View {
                         .foregroundStyle(FaroColor.ash)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Cancelar descarga de \(title)")
+                .accessibilityLabel("Cancel download of \(title)")
             }
         }
     }
@@ -408,7 +408,7 @@ private struct ModelRow: View {
                 .frame(width: 56)
                 .tint(FaroColor.lamp)
         } else if isDownloaded {
-            Text("Usar")
+            Text("Use")
                 .font(.caption.weight(.medium))
                 .foregroundStyle(FaroColor.lamp)
         } else {
@@ -442,7 +442,7 @@ private struct AppleFoundationRow: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(AppleFoundationModel.displayName)
                         .foregroundStyle(isAvailable ? FaroColor.bone : FaroColor.ash)
-                    Text(isAvailable ? "Modelo de Apple en el dispositivo" : "Apple Intelligence no está activado")
+                    Text(isAvailable ? String(localized: "Apple's on-device model") : String(localized: "Apple Intelligence is turned off"))
                         .font(.caption)
                         .foregroundStyle(FaroColor.ash)
                 }
@@ -452,7 +452,7 @@ private struct AppleFoundationRow: View {
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(FaroColor.lamp)
                 } else if isAvailable {
-                    Text("Usar")
+                    Text("Use")
                         .font(.caption.weight(.medium))
                         .foregroundStyle(FaroColor.lamp)
                 }

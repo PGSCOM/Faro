@@ -55,8 +55,8 @@ struct SettingsView: View {
 
                 // App Store guideline 5.1.1(i): the policy must be reachable in-app too.
                 Section {
-                    Link("Política de privacidad", destination: URL(string: "https://github.com/PGSCOM/MLXChat/blob/master/PRIVACY.md")!)
-                    Link("Soporte", destination: URL(string: "https://github.com/PGSCOM/MLXChat/issues")!)
+                    Link("Política de privacidad", destination: URL(string: "https://github.com/PGSCOM/Faro/blob/master/PRIVACY.md")!)
+                    Link("Soporte", destination: URL(string: "https://github.com/PGSCOM/Faro/issues")!)
                 }
             }
             .scrollContentBackground(.hidden)

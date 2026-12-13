@@ -43,9 +43,9 @@ in TestFlight; test it on your iPad before sending it to review.
 
 ## 4. Store listing
 
-- **Privacy policy**: `https://github.com/PGSCOM/MLXChat/blob/master/PRIVACY.md`
+- **Privacy policy**: `https://github.com/PGSCOM/Faro/blob/master/PRIVACY.md`
   (also linked inside the app, in Settings).
-- **Support URL**: `https://github.com/PGSCOM/MLXChat/issues`
+- **Support URL**: `https://github.com/PGSCOM/Faro/issues`
 - **App privacy**: "Data Not Collected".
 - **Availability**: deselect **China mainland**. Generative AI there needs an
   MIIT license and Apple rejects it without one.

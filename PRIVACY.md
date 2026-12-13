@@ -30,4 +30,4 @@ are no accounts, analytics, ads or tracking.
 
 ## Contact
 
-Questions or issues: https://github.com/PGSCOM/MLXChat/issues
+Questions or issues: https://github.com/PGSCOM/Faro/issues

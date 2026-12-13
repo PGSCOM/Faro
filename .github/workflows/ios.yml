@@ -95,6 +95,14 @@ jobs:
             exit 1
           fi
 
+      # App Store validation rejects a build with no icon, and review rejects
+      # one with no privacy manifest; both only fail after upload otherwise.
+      - name: Verify app icon and privacy manifest
+        run: |
+          test -f "$APP_PATH/Assets.car" || { echo "::error::Assets.car missing: AppIcon.icon wasn't compiled"; exit 1; }
+          test -f "$APP_PATH/PrivacyInfo.xcprivacy" || { echo "::error::PrivacyInfo.xcprivacy missing from Faro.app"; exit 1; }
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIcons:CFBundlePrimaryIcon:CFBundleIconName' "$APP_PATH/Info.plist"
+
       - name: Package IPA
         run: |
           mkdir -p Payload

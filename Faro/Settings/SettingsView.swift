@@ -52,6 +52,12 @@ struct SettingsView: View {
                 } footer: {
                     Text("Todo ocurre en este dispositivo: nada de esto sale de aquí.")
                 }
+
+                // App Store guideline 5.1.1(i): the policy must be reachable in-app too.
+                Section {
+                    Link("Política de privacidad", destination: URL(string: "https://github.com/PGSCOM/MLXChat/blob/master/PRIVACY.md")!)
+                    Link("Soporte", destination: URL(string: "https://github.com/PGSCOM/MLXChat/issues")!)
+                }
             }
             .scrollContentBackground(.hidden)
             .background(FaroColor.ink)

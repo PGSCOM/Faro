@@ -92,6 +92,13 @@ targets:
           - UIInterfaceOrientationPortrait
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
+        # iPad multitasking needs all four, or App Store validation rejects
+        # the upload.
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
         ITSAppUsesNonExemptEncryption: false
         NSLocalNetworkUsageDescription: >-
           Faro puede anunciar su servidor local para que otros dispositivos de tu
@@ -108,10 +115,11 @@ targets:
       path: Generated/Faro.entitlements
       properties:
         com.apple.developer.kernel.increased-memory-limit: true
-        com.apple.security.network.client: true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.faro.ios
+        # Faro/App/AppIcon.icon: an Icon Composer bundle (Liquid Glass).
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         GENERATE_INFOPLIST_FILE: NO
     scheme:
       testTargets:

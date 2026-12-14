@@ -42,8 +42,7 @@ Done once, on [hosted.weblate.org](https://hosted.weblate.org):
 
    | Setting | Value |
    |---|---|
-   | Version control | GitHub (pull requests from Weblate's fork) |
-   | Repository | `https://github.com/PGSCOM/Faro.git` |
+   | Version control | GitHub (via Weblate GitHub app) |
    | Branch | `master` |
    | File format | iOS strings (UTF-8) |
    | Source language | English |

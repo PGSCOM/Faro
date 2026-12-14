@@ -24,9 +24,6 @@ with the other devices on your network.
 - **Private by design.** No accounts, analytics or tracking. See
   [PRIVACY.md](PRIVACY.md).
 
-The app is in English and Spanish. Help translate it on Weblate: see
-[docs/translating.md](docs/translating.md).
-
 ## Requirements
 
 - iOS / iPadOS 26 or later.
@@ -65,6 +62,17 @@ reasoning parser, the local server and the MCP bridge.
   [Sideloadly](https://sideloadly.io) or similar to install it.
 
 Maintainers: App Store uploads are covered in [docs/app-store.md](docs/app-store.md).
+
+## Translations
+
+The app is in English and Spanish. Help translate it on
+[Hosted Weblate](https://hosted.weblate.org/engage/faro/) (see
+[docs/translating.md](docs/translating.md)).
+
+[![Translation status](https://hosted.weblate.org/widget/faro/multi-auto.svg)](https://hosted.weblate.org/engage/faro/)
+
+Weblate hosts free open source projects thanks to donations: you can support it
+at [weblate.org/donate](https://weblate.org/donate/).
 
 ## Contributing
 

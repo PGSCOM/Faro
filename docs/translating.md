@@ -62,9 +62,7 @@ Done once, on [hosted.weblate.org](https://hosted.weblate.org):
 3. CI runs `python3 scripts/strings.py --check`, which fails if a placeholder
    is broken, and builds the app. A new language folder (`fr.lproj`…) is picked
    up automatically, because `xcodegen generate` scans `Faro/Localization`.
-4. Once CI is green, `.github/workflows/weblate-automerge.yml` merges it on
-   its own (only PRs opened by the Hosted Weblate app, and only at the commit CI
-   tested). The next TestFlight build ships it.
+4. Review it and merge it by hand. The next TestFlight build ships it.
 
 When developers change UI text, they regenerate
 `en.lproj/Localizable.strings`. Weblate picks up the new and changed English

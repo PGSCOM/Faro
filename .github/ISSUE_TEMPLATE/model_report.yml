@@ -1,0 +1,52 @@
+name: Model report
+description: Tell us how a model runs on your device, good or bad.
+title: "[Model] "
+labels: ["model-report"]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      description: The Hugging Face repo id, or "Apple Foundation".
+      placeholder: mlx-community/Qwen3.5-2B-4bit
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and iOS version
+      placeholder: iPhone 16 Pro, iOS 26.2
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Works well
+        - Works, but slow or with problems
+        - Downloads but won't load
+        - Crashes the app
+        - Won't download
+    validations:
+      required: true
+  - type: input
+    id: speed
+    attributes:
+      label: Speed (tok/s)
+      description: Shown under each reply. Optional.
+  - type: checkboxes
+    id: features
+    attributes:
+      label: What did you try?
+      options:
+        - label: Plain chat
+        - label: Reasoning
+        - label: Images (vision)
+        - label: Tools (MCP or skills)
+        - label: Voice mode
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Errors shown, odd output, anything else.

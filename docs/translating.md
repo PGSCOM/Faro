@@ -34,14 +34,16 @@ There are three files:
 Done once, on [hosted.weblate.org](https://hosted.weblate.org):
 
 1. Request a project on the free **Libre** plan for open source projects.
-2. Install the [Hosted Weblate GitHub app](https://github.com/apps/hosted-weblate)
-   on `PGSCOM/Faro` only. It notifies Weblate of new commits and opens pull
-   requests with translations, so no webhook or token is needed.
+2. Add a webhook to the repository: payload URL
+   `https://hosted.weblate.org/hooks/github/`, content type JSON, push events
+   only. (The Hosted Weblate GitHub app is the alternative, but linking it to
+   the Weblate account didn't work for this project.)
 3. Create one component per file, all with these settings:
 
    | Setting | Value |
    |---|---|
-   | Version control | GitHub (via Weblate GitHub app) |
+   | Version control | GitHub (pull requests from Weblate's fork) |
+   | Repository | `https://github.com/PGSCOM/Faro.git` |
    | Branch | `master` |
    | File format | iOS strings (UTF-8) |
    | Source language | English |
@@ -60,7 +62,9 @@ Done once, on [hosted.weblate.org](https://hosted.weblate.org):
 3. CI runs `python3 scripts/strings.py --check`, which fails if a placeholder
    is broken, and builds the app. A new language folder (`fr.lproj`…) is picked
    up automatically, because `xcodegen generate` scans `Faro/Localization`.
-4. Merge it. The next TestFlight build ships it.
+4. Once CI is green, `.github/workflows/weblate-automerge.yml` merges it on
+   its own (only PRs opened by the `weblate` bot, and only at the commit CI
+   tested). The next TestFlight build ships it.
 
 When developers change UI text, they regenerate
 `en.lproj/Localizable.strings`. Weblate picks up the new and changed English

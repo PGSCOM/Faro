@@ -82,7 +82,7 @@ struct ChatView: View {
                         Image(systemName: "waveform")
                     }
                     .tint(FaroColor.ash)
-                    .accessibilityLabel("Modo voz")
+                    .accessibilityLabel("Voice mode")
                 }
                 ToolbarItem {
                     turnMenu
@@ -116,7 +116,7 @@ struct ChatView: View {
         Menu {
             // A Picker inside a Menu renders as a checked list, so the
             // active model is marked without drawing the checkmark here.
-            Picker("Modelo", selection: modelBinding) {
+            Picker("Model", selection: modelBinding) {
                 ForEach(quickModelIDs, id: \.self) { id in
                     Text(shortModelName(id)).tag(id)
                 }
@@ -124,9 +124,9 @@ struct ChatView: View {
             Button {
                 showModelBrowser = true
             } label: {
-                Label("Descargar otro modelo", systemImage: "shippingbox")
+                Label("Download another model", systemImage: "shippingbox")
             }
-            Picker("Razonamiento", selection: thinkingEffortBinding) {
+            Picker("Reasoning", selection: thinkingEffortBinding) {
                 ForEach(ThinkingEffort.allCases, id: \.self) { effort in
                     Text(effort.label).tag(effort)
                 }
@@ -134,8 +134,8 @@ struct ChatView: View {
             // `nil` (not checked yet) leaves it enabled — only a confirmed
             // `false` disables it, never a guess from the model's name.
             .disabled(viewModel.capabilities?.supportsReasoning == false)
-            Picker("Estilo", selection: responseStyleBinding) {
-                Text("Predeterminado").tag(ResponseStyle?.none)
+            Picker("Style", selection: responseStyleBinding) {
+                Text("Default").tag(ResponseStyle?.none)
                 ForEach(ResponseStyle.allCases, id: \.self) { style in
                     Text(style.label).tag(ResponseStyle?.some(style))
                 }
@@ -143,7 +143,7 @@ struct ChatView: View {
             Button {
                 showSettings = true
             } label: {
-                Label("Generación", systemImage: "slider.horizontal.3")
+                Label("Generation", systemImage: "slider.horizontal.3")
             }
         } label: {
             HStack(spacing: 5) {
@@ -200,14 +200,14 @@ struct ChatView: View {
         let id = viewModel.conversation.modelID
         guard let downloadedIDs, !AppleFoundationModel.isAppleFoundation(id), !downloadedIDs.contains(id) else { return nil }
         let size = CuratedModel.all.first { $0.id == id }.map { String(format: " (%.1f GB)", $0.approxSizeGB) } ?? ""
-        return "Tu primer mensaje descargará \(currentModelName)\(size)."
+        return String(localized: "Your first message will download \(currentModelName)\(size).")
     }
 
     private var emptyState: some View {
         VStack(spacing: 18) {
-            NuevaConversacionAnimationView(isPlaying: !(isCovered || showSettings || showModelBrowser || showVoice))
+            NewConversationAnimationView(isPlaying: !(isCovered || showSettings || showModelBrowser || showVoice))
                 .frame(width: 240, height: 240)
-            Text("Todo ocurre en este dispositivo")
+            Text("Everything happens on this device")
                 .font(.system(size: 16))
                 .foregroundStyle(FaroColor.ash)
             if let pendingDownload {
@@ -261,7 +261,7 @@ struct ChatView: View {
                         .font(.system(size: 11, weight: .semibold))
                         .foregroundStyle(FaroColor.ash)
                 }
-                .accessibilityLabel("Descartar el error")
+                .accessibilityLabel("Dismiss the error")
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 10)
@@ -344,7 +344,7 @@ struct ChatView: View {
                     .background(FaroColor.ink.opacity(0.9), in: Circle())
                     .overlay(Circle().strokeBorder(FaroColor.ash.opacity(0.25)))
             }
-            .accessibilityLabel("Ir al final")
+            .accessibilityLabel("Scroll to bottom")
         }
     }
 

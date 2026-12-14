@@ -144,16 +144,16 @@ enum ArtifactParser {
 
     private static func defaultTitle(for language: String) -> String {
         switch language.lowercased() {
-        case "": "Fragmento"
-        case "html": "Documento HTML"
-        case "svg": "Imagen SVG"
-        case "markdown", "md": "Documento Markdown"
-        case "swift": "Código Swift"
-        case "python", "py": "Código Python"
-        case "javascript", "js": "Código JavaScript"
-        case "typescript", "ts": "Código TypeScript"
-        case "json": "Datos JSON"
-        default: "Código \(language.capitalized)"
+        case "": String(localized: "Snippet")
+        case "html": String(localized: "HTML document")
+        case "svg": String(localized: "SVG image")
+        case "markdown", "md": String(localized: "Markdown document")
+        case "swift": String(localized: "Swift code")
+        case "python", "py": String(localized: "Python code")
+        case "javascript", "js": String(localized: "JavaScript code")
+        case "typescript", "ts": String(localized: "TypeScript code")
+        case "json": String(localized: "JSON data")
+        default: String(localized: "\(language.capitalized) code")
         }
     }
 }

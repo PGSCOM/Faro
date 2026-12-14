@@ -93,7 +93,7 @@ final class APIServer {
 
         await server.appendRoute("GET /v1/models") { request in
             guard isAuthorized(request, token: requiredToken) else {
-                return HTTPResponse(statusCode: .unauthorized, headers: [.contentType: "application/json"], body: errorBody("Falta el token o es incorrecto."))
+                return HTTPResponse(statusCode: .unauthorized, headers: [.contentType: "application/json"], body: errorBody("Missing or invalid token."))
             }
             log("GET /v1/models")
             // What this device can actually answer with: everything in the
@@ -108,7 +108,7 @@ final class APIServer {
 
         await server.appendRoute("POST /v1/chat/completions") { request in
             guard isAuthorized(request, token: requiredToken) else {
-                return HTTPResponse(statusCode: .unauthorized, headers: [.contentType: "application/json"], body: errorBody("Falta el token o es incorrecto."))
+                return HTTPResponse(statusCode: .unauthorized, headers: [.contentType: "application/json"], body: errorBody("Missing or invalid token."))
             }
             log("POST /v1/chat/completions")
             return try await handleChatCompletions(request: request)
@@ -133,13 +133,13 @@ final class APIServer {
         } catch {
             return HTTPResponse(
                 statusCode: .badRequest, headers: [.contentType: "application/json"],
-                body: errorBody("JSON inválido: \(error.localizedDescription)")
+                body: errorBody("Invalid JSON: \(error.localizedDescription)")
             )
         }
         guard let lastMessage = payload.messages.last else {
             return HTTPResponse(
                 statusCode: .badRequest, headers: [.contentType: "application/json"],
-                body: errorBody("El array 'messages' está vacío.")
+                body: errorBody("The 'messages' array is empty.")
             )
         }
 

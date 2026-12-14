@@ -22,7 +22,7 @@ struct VoiceView: View {
                             .foregroundStyle(FaroColor.ash)
                             .frame(width: 44, height: 44)
                     }
-                    .accessibilityLabel("Idioma y voz")
+                    .accessibilityLabel("Language and voice")
                     Spacer()
                     Button {
                         voice.cancel()
@@ -33,7 +33,7 @@ struct VoiceView: View {
                             .foregroundStyle(FaroColor.ash)
                             .frame(width: 44, height: 44)
                     }
-                    .accessibilityLabel("Salir del modo voz")
+                    .accessibilityLabel("Exit voice mode")
                 }
                 .padding(.horizontal, 12)
                 .padding(.top, 8)
@@ -70,14 +70,14 @@ struct VoiceView: View {
                 }
                 .disabled(!canTalk)
                 .opacity(canTalk ? 1 : 0.35)
-                .accessibilityLabel(voice.state == .listening ? "Terminar de hablar" : "Hablar")
+                .accessibilityLabel(voice.state == .listening ? String(localized: "Done speaking") : String(localized: "Speak"))
                 .padding(.bottom, 40)
             }
         }
         .task {
             let granted = await voice.requestAuthorization()
             if !granted {
-                voice.errorMessage = "Necesito permiso de micrófono y de voz para el modo de conversación."
+                voice.errorMessage = String(localized: "Voice mode needs microphone and speech recognition permission.")
             }
         }
         .onChange(of: viewModel.isGenerating) { _, isGenerating in
@@ -109,11 +109,11 @@ struct VoiceView: View {
 
     private var displayText: String {
         switch voice.state {
-        case .idle: "Toca para hablar"
-        case .listening: voice.transcript.isEmpty ? "Escuchando…" : voice.transcript
+        case .idle: String(localized: "Tap to speak")
+        case .listening: voice.transcript.isEmpty ? String(localized: "Listening…") : voice.transcript
         // The answer streams in while it's still being written, so the
         // wait shows progress instead of a blank screen.
-        case .thinking: lastAnswer.isEmpty ? "Pensando…" : lastAnswer
+        case .thinking: lastAnswer.isEmpty ? String(localized: "Thinking…") : lastAnswer
         case .speaking: lastAnswer
         }
     }

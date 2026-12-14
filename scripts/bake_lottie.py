@@ -7,8 +7,8 @@ as opacity stops). This writes one JSON per appearance with every slot
 resolved and no `slots`/`sid` left, so any renderer draws what the official
 dotlottie player draws:
 
-    <prefix>Oscuro.json      the file's defaults (no theme)
-    <prefix><Theme>.json     one per theme in the manifest
+    <prefix>Dark.json        the file's defaults (no theme)
+    <prefix>Light.json       the manifest's "Claro" theme (other themes keep their own name)
 
 It also removes two things lottie-ios draws with Core Graphics that no other
 renderer shows (see `core_graphics_safe`); both are invisible changes
@@ -17,7 +17,7 @@ everywhere else.
 usage: python3 scripts/bake_lottie.py <file.lottie | URL> <out prefix>
 e.g.:  python3 scripts/bake_lottie.py \
          https://lottie.host/97b6ca36-2b48-457e-9ca5-133d03666c7a/ZBPxnS6sko.lottie \
-         Faro/App/Resources/NuevaConversacion
+         Faro/App/Resources/NewConversation
 """
 import io
 import json
@@ -153,7 +153,8 @@ def bake(theme_id=None):
     for layer in [*anim["layers"], *(l for a in anim["assets"] for l in a.get("layers", []))]:
         if layer["ty"] == 4:
             core_graphics_safe(layer["shapes"])
-    out = f"{prefix}{theme_id or 'Oscuro'}.json"
+    # The source file's theme is named in Spanish; the files aren't.
+    out = f"{prefix}{ {None: 'Dark', 'Claro': 'Light'}.get(theme_id, theme_id) }.json"
     with open(out, "w", encoding="utf-8") as f:
         json.dump(anim, f, separators=(",", ":"), ensure_ascii=False)
     print(f"{out}: {len(used)} slots baked")

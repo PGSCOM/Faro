@@ -24,7 +24,8 @@ with the other devices on your network.
 - **Private by design.** No accounts, analytics or tracking. See
   [PRIVACY.md](PRIVACY.md).
 
-The interface is in Spanish for now.
+The app is in English and Spanish. Help translate it on Weblate: see
+[docs/translating.md](docs/translating.md).
 
 ## Requirements
 

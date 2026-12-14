@@ -95,13 +95,13 @@ final class AppleFoundationEngine {
             .filter { !$0.content.isEmpty }
             .map { turn in
                 switch turn.role {
-                case .user: "Usuario: \(turn.content)"
-                case .assistant: "Asistente: \(turn.content)"
+                case .user: "User: \(turn.content)"
+                case .assistant: "Assistant: \(turn.content)"
                 case .system: turn.content
                 }
             }
         if !transcript.isEmpty {
-            parts.append("Conversación previa:\n" + transcript.joined(separator: "\n"))
+            parts.append("Previous conversation:\n" + transcript.joined(separator: "\n"))
         }
         return parts.joined(separator: "\n\n")
     }
@@ -132,11 +132,11 @@ enum AppleFoundationError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .unavailable(let reason):
-            "Apple Intelligence no está disponible en este dispositivo (\(reason)). Actívalo en Ajustes o elige otro modelo."
+            String(localized: "Apple Intelligence isn't available on this device (\(reason)). Turn it on in Settings or pick another model.")
         case .noVision:
-            "El modelo de Apple solo entiende texto. Elige un modelo con visión para enviar imágenes."
+            String(localized: "Apple's model only understands text. Pick a vision model to send images.")
         case .noSession:
-            "No se pudo abrir una sesión con el modelo de Apple."
+            String(localized: "Couldn't open a session with Apple's model.")
         }
     }
 }

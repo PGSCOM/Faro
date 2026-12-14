@@ -12,9 +12,9 @@ enum SkillMode: String, Codable, CaseIterable, Hashable, Sendable {
 
     var label: String {
         switch self {
-        case .off: "Desactivada"
-        case .automatic: "Automática"
-        case .always: "Siempre activa"
+        case .off: String(localized: "Off")
+        case .automatic: String(localized: "Automatic")
+        case .always: String(localized: "Always on")
         }
     }
 }

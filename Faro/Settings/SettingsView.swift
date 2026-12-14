@@ -23,71 +23,71 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 Section("App") {
-                    row("Administrar modelos", icon: "shippingbox", to: .models)
-                    row("Voz", icon: "waveform", to: .voice)
-                    row("Servidor local", icon: "network", to: .server)
-                    row("Herramientas MCP", icon: "wrench.and.screwdriver", to: .mcp)
-                    row("Personalización", icon: "person.crop.circle", to: .personalize)
-                    row("Skills", icon: "sparkles", to: .skills)
+                    row(String(localized: "Manage models"), icon: "shippingbox", to: .models)
+                    row(String(localized: "Voice"), icon: "waveform", to: .voice)
+                    row(String(localized: "Local server"), icon: "network", to: .server)
+                    row(String(localized: "MCP tools"), icon: "wrench.and.screwdriver", to: .mcp)
+                    row(String(localized: "Personalization"), icon: "person.crop.circle", to: .personalize)
+                    row(String(localized: "Skills"), icon: "sparkles", to: .skills)
                 }
 
                 Section {
-                    TextField("Cómo debe responder el modelo", text: $systemPrompt, axis: .vertical)
+                    TextField("How the model should reply", text: $systemPrompt, axis: .vertical)
                         .lineLimit(3...8)
                         .foregroundStyle(FaroColor.bone)
                 } header: {
-                    Text("Instrucciones predeterminadas")
+                    Text("Default instructions")
                 } footer: {
-                    Text("Se aplican a las conversaciones nuevas. Cada conversación puede cambiarlas por su cuenta.")
+                    Text("They apply to new conversations. Each conversation can change its own.")
                 }
 
                 Section {
-                    Button("Eliminar historial de conversaciones", role: .destructive) {
+                    Button("Delete conversation history", role: .destructive) {
                         pendingHistoryDeletion = true
                     }
                     .disabled(conversations.isEmpty)
-                    Button("Restablecer Faro", role: .destructive) {
+                    Button("Reset Faro", role: .destructive) {
                         pendingReset = true
                     }
                 } footer: {
-                    Text("Todo ocurre en este dispositivo: nada de esto sale de aquí.")
+                    Text("Everything happens on this device: none of this leaves it.")
                 }
 
                 // App Store guideline 5.1.1(i): the policy must be reachable in-app too.
                 Section {
-                    Link("Política de privacidad", destination: URL(string: "https://github.com/PGSCOM/Faro/blob/master/PRIVACY.md")!)
-                    Link("Soporte", destination: URL(string: "https://github.com/PGSCOM/Faro/issues")!)
+                    Link("Privacy policy", destination: URL(string: "https://github.com/PGSCOM/Faro/blob/master/PRIVACY.md")!)
+                    Link("Support", destination: URL(string: "https://github.com/PGSCOM/Faro/issues")!)
                 }
             }
             .scrollContentBackground(.hidden)
             .background(FaroColor.ink)
             .tint(FaroColor.lamp)
-            .navigationTitle("Configuración")
+            .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cerrar") { dismiss() }
+                    Button("Close") { dismiss() }
                 }
             }
             // Written back on the way out rather than on every keystroke.
             .onDisappear { AppSettings.defaultSystemPrompt = systemPrompt }
             .sheet(item: $destination) { sheet(for: $0) }
             .confirmationDialog(
-                "¿Eliminar todas las conversaciones?",
+                "Delete all conversations?",
                 isPresented: $pendingHistoryDeletion,
                 titleVisibility: .visible
             ) {
-                Button("Eliminar todo", role: .destructive) { deleteHistory() }
-                Button("Cancelar", role: .cancel) { pendingHistoryDeletion = false }
+                Button("Delete all", role: .destructive) { deleteHistory() }
+                Button("Cancel", role: .cancel) { pendingHistoryDeletion = false }
             } message: {
-                Text("Se borrarán \(conversations.count) conversaciones. No se puede deshacer.")
+                Text("Every conversation will be deleted. This can't be undone.")
             }
-            .confirmationDialog("¿Restablecer Faro?", isPresented: $pendingReset, titleVisibility: .visible) {
-                Button("Restablecer y borrar modelos", role: .destructive) { reset(deletingModels: true) }
-                Button("Restablecer y conservar modelos", role: .destructive) { reset(deletingModels: false) }
-                Button("Cancelar", role: .cancel) {}
+            .confirmationDialog("Reset Faro?", isPresented: $pendingReset, titleVisibility: .visible) {
+                Button("Reset and delete models", role: .destructive) { reset(deletingModels: true) }
+                Button("Reset and keep models", role: .destructive) { reset(deletingModels: false) }
+                Button("Cancel", role: .cancel) {}
             } message: {
-                Text("Se borrarán conversaciones, proyectos, servidores MCP y ajustes, como si la app se acabara de instalar. No se puede deshacer.")
+                Text("Conversations, projects, MCP servers and settings will be deleted, as if the app were freshly installed. This can't be undone.")
             }
         }
     }

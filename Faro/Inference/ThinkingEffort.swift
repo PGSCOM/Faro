@@ -10,9 +10,9 @@ enum ThinkingEffort: String, CaseIterable, Hashable, Sendable {
 
     var label: String {
         switch self {
-        case .off: "Directo"
-        case .normal: "Normal"
-        case .high: "Profundo"
+        case .off: String(localized: "Direct")
+        case .normal: String(localized: "Normal")
+        case .high: String(localized: "Deep")
         }
     }
 

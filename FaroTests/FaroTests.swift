@@ -256,7 +256,7 @@ struct MessageTreeTests {
             role: .user, content: "Resúmelo",
             attachmentName: "notas.txt", attachmentText: "contenido del archivo"
         )
-        #expect(message.promptText == "Archivo adjunto: notas.txt\n\ncontenido del archivo\n\n---\n\nResúmelo")
+        #expect(message.promptText == "Attached file: notas.txt\n\ncontenido del archivo\n\n---\n\nResúmelo")
     }
 
     @Test func promptTextIsJustTheContentWithNoAttachment() {
@@ -273,8 +273,8 @@ struct ModelLoadStatusFormatterTests {
             bytesPerSecond: 1_000_000
         )
         let line = ModelLoadStatusFormatter.line(status)
-        #expect(line.hasPrefix("50 %"))
-        #expect(!line.contains("quedan"))
+        #expect(line.hasPrefix("50%"))
+        #expect(!line.contains("left"))
     }
 }
 
@@ -361,13 +361,13 @@ struct VoiceSettingsTests {
 
 struct ReasoningCardTests {
     @Test func namesTheBlockBeforeItHasADuration() {
-        #expect(ReasoningCard.durationLabel(nil) == "Pensamientos")
-        #expect(ReasoningCard.durationLabel(0.4) == "Pensamientos")
+        #expect(ReasoningCard.durationLabel(nil) == "Thoughts")
+        #expect(ReasoningCard.durationLabel(0.4) == "Thoughts")
     }
 
     @Test func reportsSecondsAndMinutes() {
-        #expect(ReasoningCard.durationLabel(23) == "Razonó durante 23 s")
-        #expect(ReasoningCard.durationLabel(95) == "Razonó durante 1 min 35 s")
+        #expect(ReasoningCard.durationLabel(23) == "Thought for 23 s")
+        #expect(ReasoningCard.durationLabel(95) == "Thought for 1 min 35 s")
     }
 
     @Test func countsUpFromTheStartOfThePhase() {
@@ -527,7 +527,7 @@ struct PersonalizationTests {
             Personalization.context = saved.1
             Personalization.preferences = saved.2
         }
-        #expect(Personalization.preamble(style: .conciso) == "El usuario se llama Ada.\nResponde de forma breve y directa, sin rodeos.")
+        #expect(Personalization.preamble(style: .concise) == "The user's name is Ada.\nAnswer briefly and directly, without detours.")
     }
 }
 
@@ -554,21 +554,21 @@ struct ToolCallRecordTests {
         let record = ToolCallRecord(id: id, name: "search_web", isSkill: false, status: .running)
         message.steps = [TurnStep(id: id, kind: .tool(record), contentOffset: 0)]
         guard case .tool(let stored) = message.steps[0].kind else {
-            Issue.record("esperaba un paso de herramienta")
+            Issue.record("expected a tool step")
             return
         }
         #expect(stored == record)
 
         var steps = message.steps
         guard case .tool(var updated) = steps[0].kind else {
-            Issue.record("esperaba un paso de herramienta")
+            Issue.record("expected a tool step")
             return
         }
         updated.status = .succeeded(preview: "3 resultados")
         steps[0].kind = .tool(updated)
         message.steps = steps
         guard case .tool(let final) = message.steps[0].kind else {
-            Issue.record("esperaba un paso de herramienta")
+            Issue.record("expected a tool step")
             return
         }
         #expect(final.status == .succeeded(preview: "3 resultados"))
@@ -595,7 +595,7 @@ struct ToolCallRecordTests {
         message.reasoningSeconds = 4.5
         #expect(message.steps.count == 1)
         guard case .reasoning(let start, let end) = message.steps[0].kind else {
-            Issue.record("esperaba un paso de razonamiento")
+            Issue.record("expected a reasoning step")
             return
         }
         #expect(start == 0)
@@ -623,22 +623,22 @@ struct TurnRecorderTests {
         let timeline = TurnStep.timeline(content: message.content, reasoning: message.reasoning ?? "", steps: message.steps)
         #expect(timeline.count == 4)
         guard case .step(_, let firstReasoning) = timeline[0] else {
-            Issue.record("esperaba razonamiento")
+            Issue.record("expected reasoning")
             return
         }
         #expect(firstReasoning == "plan")
         guard case .step(let toolStep, _) = timeline[1], case .tool(let record) = toolStep.kind else {
-            Issue.record("esperaba una herramienta")
+            Issue.record("expected a tool")
             return
         }
         #expect(record.status == .succeeded(preview: "3 resultados"))
         guard case .step(_, let secondReasoning) = timeline[2] else {
-            Issue.record("esperaba razonamiento")
+            Issue.record("expected reasoning")
             return
         }
         #expect(secondReasoning == "otra")
         guard case .text(let text) = timeline[3] else {
-            Issue.record("esperaba texto")
+            Issue.record("expected text")
             return
         }
         #expect(text == "Respuesta")
@@ -661,21 +661,21 @@ struct TurnRecorderTests {
         let timeline = TurnStep.timeline(content: message.content, reasoning: message.reasoning ?? "", steps: message.steps)
         #expect(timeline.count == 4)
         guard case .text(let first) = timeline[0] else {
-            Issue.record("esperaba texto")
+            Issue.record("expected text")
             return
         }
         #expect(first == "Voy a buscar.")
         guard case .step(let toolStep, _) = timeline[1], case .tool = toolStep.kind else {
-            Issue.record("esperaba una herramienta")
+            Issue.record("expected a tool")
             return
         }
         guard case .step(_, let reasoning) = timeline[2] else {
-            Issue.record("esperaba razonamiento")
+            Issue.record("expected reasoning")
             return
         }
         #expect(reasoning == "pienso")
         guard case .text(let last) = timeline[3] else {
-            Issue.record("esperaba texto")
+            Issue.record("expected text")
             return
         }
         #expect(last == "Listo")
@@ -692,10 +692,10 @@ struct TurnRecorderTests {
         recorder.finish()
 
         guard case .tool(let record) = message.steps[0].kind else {
-            Issue.record("esperaba una herramienta")
+            Issue.record("expected a tool")
             return
         }
-        #expect(record.status == .failed("Cancelada"))
+        #expect(record.status == .failed("Cancelled"))
     }
 }
 
@@ -715,7 +715,7 @@ struct ProjectContextTests {
         project.documents = [
             ProjectDocument(fileName: "apuntes.md", text: "notas", wasTruncated: false)
         ]
-        #expect(project.contextBlock.contains("Documento del proyecto: apuntes.md"))
+        #expect(project.contextBlock.contains("Project document: apuntes.md"))
         #expect(project.contextBlock.contains("notas"))
     }
 
@@ -728,7 +728,7 @@ struct ProjectContextTests {
             ProjectDocument(fileName: "grande.txt", text: String(repeating: "x", count: Project.knowledgeCharacterLimit + 500), wasTruncated: false)
         ]
         #expect(project.contextBlock.count <= Project.knowledgeCharacterLimit + 100)
-        #expect(project.contextBlock.contains("se truncó por longitud"))
+        #expect(project.contextBlock.contains("truncated for length"))
     }
 
     @Test func conversationPrependsItsProjectsContextBlock() {
@@ -929,7 +929,7 @@ struct MarkdownBlockTests {
         let blocks = MarkdownBlock.blocks(of: "| A | B |\n| --- | ---: |\n| 1 | 2 |")
         #expect(blocks.count == 1)
         guard case .table(let header, let alignment, let rows) = blocks[0].kind else {
-            Issue.record("se esperaba un bloque de tabla")
+            Issue.record("expected a table block")
             return
         }
         #expect(header.map(plainText) == ["A", "B"])
@@ -940,7 +940,7 @@ struct MarkdownBlockTests {
     @Test func rendersAWholeCellEquationInATable() {
         let blocks = MarkdownBlock.blocks(of: "| A | B |\n| --- | --- |\n| $x^2$ | normal |")
         guard case .table(_, _, let rows) = blocks[0].kind, let row = rows.first else {
-            Issue.record("se esperaba una fila de tabla")
+            Issue.record("expected a table row")
             return
         }
         #expect(row[0] == .equation("x^2"))
@@ -964,7 +964,7 @@ struct MarkdownBlockTests {
         """#
         let blocks = MarkdownBlock.blocks(of: markdown)
         guard case .table(let header, let alignment, let rows) = blocks[0].kind else {
-            Issue.record("se esperaba un bloque de tabla")
+            Issue.record("expected a table block")
             return
         }
         #expect(header.map(plainText) == ["Columna 1", "Columna 2"])

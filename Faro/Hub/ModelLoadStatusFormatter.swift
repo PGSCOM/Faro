@@ -5,17 +5,17 @@ import Foundation
 enum ModelLoadStatusFormatter {
     static func phaseLabel(_ status: ModelLoadStatus) -> String {
         switch status.phase {
-        case .downloading: "Descargando"
-        case .loadingIntoMemory: "Cargando en memoria…"
+        case .downloading: String(localized: "Downloading")
+        case .loadingIntoMemory: String(localized: "Loading into memory…")
         }
     }
 
-    /// e.g. "42 % · 2,1/4,9 GB · 12 MB/s", or just the percentage when
+    /// e.g. "42% · 2.1/4.9 GB · 12 MB/s", or just the percentage when
     /// the `Progress` carries no byte totals. No estimated time left: the
     /// transfer rate on a phone swings too much for that number to ever
     /// have been honest.
     static func line(_ status: ModelLoadStatus) -> String {
-        let percent = "\(Int(status.fraction * 100)) %"
+        let percent = status.fraction.formatted(.percent.precision(.fractionLength(0)))
         guard status.hasByteInfo, status.phase == .downloading else { return percent }
 
         var parts = [percent]

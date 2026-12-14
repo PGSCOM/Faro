@@ -13,7 +13,7 @@ struct ServerPanelView: View {
             Form {
                 Section {
                     Toggle(
-                        "Servidor activo",
+                        "Server on",
                         isOn: Binding(
                             get: { server.isRunning },
                             set: { $0 ? server.start() : server.stop() }
@@ -21,19 +21,19 @@ struct ServerPanelView: View {
                     )
                     .tint(FaroColor.lamp)
                 } footer: {
-                    Text("El servidor solo responde mientras Faro está abierto en primer plano.")
+                    Text("The server only responds while Faro is open in the foreground.")
                 }
 
                 if server.isRunning {
-                    Section("Conexión") {
+                    Section("Connection") {
                         if let interface = selectedInterface ?? interfaces.first {
-                            CopyableValue(title: "Dirección", value: "http://\(interface.ip):\(ServerSettings.port)")
+                            CopyableValue(title: String(localized: "Address"), value: "http://\(interface.ip):\(ServerSettings.port)")
                         } else {
-                            Text("No se encontró ninguna red activa.")
+                            Text("No active network found.")
                                 .foregroundStyle(FaroColor.ash)
                         }
                         if interfaces.count > 1 {
-                            Picker("Interfaz", selection: $selectedInterface) {
+                            Picker("Interface", selection: $selectedInterface) {
                                 ForEach(interfaces) { interface in
                                     Text("\(interface.name) · \(interface.ip)")
                                         .tag(Optional(interface))
@@ -46,13 +46,13 @@ struct ServerPanelView: View {
                         if showToken {
                             CopyableValue(title: "Bearer", value: ServerSettings.bearerToken)
                         } else {
-                            Button("Mostrar token") { showToken = true }
+                            Button("Show token") { showToken = true }
                         }
                     }
 
-                    Section("Actividad reciente") {
+                    Section("Recent activity") {
                         if server.requestLog.isEmpty {
-                            Text("Sin peticiones todavía.")
+                            Text("No requests yet.")
                                 .foregroundStyle(FaroColor.ash)
                         } else {
                             ForEach(Array(server.requestLog.suffix(10).reversed()), id: \.self) { line in
@@ -70,10 +70,10 @@ struct ServerPanelView: View {
                     }
                 }
             }
-            .navigationTitle("Servidor")
+            .navigationTitle("Server")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cerrar") { dismiss() }
+                    Button("Close") { dismiss() }
                 }
             }
             .onAppear { interfaces = LANAddress.activeIPv4Addresses() }
@@ -107,7 +107,7 @@ private struct CopyableValue: View {
             }
             .buttonStyle(.plain)
             .foregroundStyle(copied ? FaroColor.lamp : FaroColor.ash)
-            .accessibilityLabel("Copiar \(title)")
+            .accessibilityLabel("Copy \(title)")
         }
         .task(id: copied) {
             guard copied else { return }

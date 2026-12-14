@@ -19,10 +19,10 @@ struct PreflightResult: Sendable {
     var isCompatible: Bool { hasConfig && hasWeights && hasTokenizer }
 
     var summary: String {
-        if !hasConfig { return "No se encontró config.json: no parece un modelo MLX." }
-        if !hasWeights { return "No hay pesos .safetensors en este repositorio." }
-        if !hasTokenizer { return "Falta el tokenizer del modelo." }
-        return "Compatible."
+        if !hasConfig { return String(localized: "No config.json found: this doesn't look like an MLX model.") }
+        if !hasWeights { return String(localized: "This repository has no .safetensors weights.") }
+        if !hasTokenizer { return String(localized: "The model's tokenizer is missing.") }
+        return String(localized: "Compatible.")
     }
 
     /// Doesn't block the download — same spirit as the memory-fit check
@@ -30,7 +30,7 @@ struct PreflightResult: Sendable {
     /// certain (a small probe file, not the model actually running).
     var softWarnings: [String] {
         var messages: [String] = []
-        if !fitsRecommendedMemory { messages.append("puede no caber en la memoria recomendada de este dispositivo") }
+        if !fitsRecommendedMemory { messages.append(String(localized: "may not fit in this device's recommended memory")) }
         messages.append(contentsOf: capabilities?.warnings ?? [])
         return messages
     }
@@ -39,7 +39,7 @@ struct PreflightResult: Sendable {
 enum ModelPreflight {
     enum PreflightError: LocalizedError {
         case invalidRepoID
-        var errorDescription: String? { "ID de repositorio no válido." }
+        var errorDescription: String? { String(localized: "Invalid repository ID.") }
     }
 
     static func check(repoID: String) async throws -> PreflightResult {

@@ -12,7 +12,7 @@ struct SkillsView: View {
         NavigationStack {
             List {
                 if skills.isEmpty {
-                    Text("Añade una skill con instrucciones que el modelo pueda usar en tus conversaciones.")
+                    Text("Add a skill with instructions the model can use in your conversations.")
                         .foregroundStyle(FaroColor.ash)
                 }
                 ForEach(skills) { skill in
@@ -34,7 +34,7 @@ struct SkillsView: View {
                         .buttonStyle(.plain)
 
                         Picker(
-                            "Modo",
+                            "Mode",
                             selection: Binding(
                                 get: { skill.mode },
                                 set: { setMode($0, for: skill) }
@@ -55,12 +55,12 @@ struct SkillsView: View {
                         Button {
                             showAddSheet = true
                         } label: {
-                            Label("Nueva skill", systemImage: "plus")
+                            Label("New skill", systemImage: "plus")
                         }
                         Button {
                             showImporter = true
                         } label: {
-                            Label("Importar SKILL.md", systemImage: "square.and.arrow.down")
+                            Label("Import SKILL.md", systemImage: "square.and.arrow.down")
                         }
                     } label: {
                         Image(systemName: "plus")
@@ -83,7 +83,7 @@ struct SkillsView: View {
                 importSkill(from: result)
             }
             .alert(
-                "No se pudo importar",
+                "Couldn't import",
                 isPresented: Binding(get: { importError != nil }, set: { if !$0 { importError = nil } })
             ) {
                 Button("OK", role: .cancel) { importError = nil }
@@ -173,38 +173,38 @@ private struct SkillEditor: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("Nombre") {
-                    TextField("Ej. Revisión de código", text: $name)
+                Section("Name") {
+                    TextField("e.g. Code review", text: $name)
                 }
                 Section {
-                    TextField("Cuándo debe usarse", text: $summary, axis: .vertical)
+                    TextField("When it should be used", text: $summary, axis: .vertical)
                         .lineLimit(2...4)
                 } header: {
-                    Text("Descripción")
+                    Text("Description")
                 } footer: {
-                    Text("Esto es lo que lee el modelo para decidir si la usa.")
+                    Text("This is what the model reads to decide whether to use it.")
                 }
-                Section("Instrucciones") {
+                Section("Instructions") {
                     TextEditor(text: $instructions)
                         .frame(minHeight: 160)
                 }
                 if onDelete != nil {
                     Section {
-                        Button("Eliminar skill", role: .destructive) {
+                        Button("Delete skill", role: .destructive) {
                             onDelete?()
                             dismiss()
                         }
                     }
                 }
             }
-            .navigationTitle(original.name.isEmpty ? "Nueva skill" : "Editar skill")
+            .navigationTitle(original.name.isEmpty ? String(localized: "New skill") : String(localized: "Edit skill"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancelar") { dismiss() }
+                    Button("Cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Guardar") {
+                    Button("Save") {
                         var updated = original
                         updated.name = name
                         updated.summary = summary

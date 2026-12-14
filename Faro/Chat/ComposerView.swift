@@ -15,7 +15,7 @@ struct ComposerView: View {
             if viewModel.editingMessage != nil {
                 HStack(spacing: 6) {
                     Image(systemName: "pencil")
-                    Text("Editando mensaje").lineLimit(1)
+                    Text("Editing message").lineLimit(1)
                     Spacer(minLength: 8)
                     Button {
                         viewModel.cancelEditing()
@@ -23,7 +23,7 @@ struct ComposerView: View {
                         Image(systemName: "xmark.circle.fill")
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel("Cancelar la edición")
+                    .accessibilityLabel("Cancel editing")
                 }
                 .font(.caption)
                 .foregroundStyle(FaroColor.ash)
@@ -38,7 +38,7 @@ struct ComposerView: View {
                     } label: {
                         Image(systemName: "xmark.circle.fill")
                     }
-                    .accessibilityLabel("Quitar el archivo")
+                    .accessibilityLabel("Remove the file")
                 }
                 .font(.caption)
                 .foregroundStyle(FaroColor.ash)
@@ -56,7 +56,7 @@ struct ComposerView: View {
                     } label: {
                         Image(systemName: "xmark.circle.fill")
                     }
-                    .accessibilityLabel("Quitar la imagen")
+                    .accessibilityLabel("Remove the image")
                 }
                 .font(.caption)
                 .foregroundStyle(FaroColor.ash)
@@ -70,17 +70,17 @@ struct ComposerView: View {
                         .foregroundStyle(FaroColor.ash)
                         .frame(width: 34, height: 34)
                 }
-                .accessibilityLabel("Adjuntar un archivo")
+                .accessibilityLabel("Attach a file")
 
                 PhotosPicker(selection: $pickerItem, matching: .images) {
                     Image(systemName: "photo")
                         .foregroundStyle(FaroColor.ash)
                         .frame(width: 34, height: 34)
                 }
-                .accessibilityLabel("Adjuntar una imagen")
+                .accessibilityLabel("Attach an image")
 
                 TextField(
-                    viewModel.editingMessage != nil ? "Edita tu mensaje" : "Pregunta lo que quieras",
+                    viewModel.editingMessage != nil ? String(localized: "Edit your message") : String(localized: "Ask anything"),
                     text: $viewModel.draft, axis: .vertical
                 )
                     .textFieldStyle(.plain)
@@ -113,7 +113,7 @@ struct ComposerView: View {
                         .overlay { Circle().strokeBorder(canSend ? .clear : FaroColor.edge, lineWidth: 1) }
                 }
                 .disabled(!canSend)
-                .accessibilityLabel(viewModel.isGenerating ? "Detener la respuesta" : "Enviar")
+                .accessibilityLabel(viewModel.isGenerating ? String(localized: "Stop the reply") : String(localized: "Send"))
             }
         }
         // A hairline highlight while something hovers, so the drop target

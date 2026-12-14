@@ -19,49 +19,49 @@ struct VoiceSettingsView: View {
         NavigationStack {
             Form {
                 Section {
-                    Picker("Idioma", selection: $localeID) {
-                        Text("Automático (\(systemLanguageName))").tag("")
+                    Picker("Language", selection: $localeID) {
+                        Text("Automatic (\(systemLanguageName))").tag("")
                         ForEach(locales, id: \.identifier) { locale in
                             Text(name(of: locale)).tag(locale.identifier)
                         }
                     }
                 } header: {
-                    Text("Reconocimiento")
+                    Text("Recognition")
                 } footer: {
                     Text(recognizesOnDevice
-                         ? "Se transcribe en el dispositivo: tu voz no sale de aquí."
-                         : "Este idioma se transcribe en los servidores de Apple, no en el dispositivo.")
+                         ? String(localized: "Transcribed on the device: your voice doesn't leave it.")
+                         : String(localized: "This language is transcribed on Apple's servers, not on the device."))
                 }
 
                 Section {
-                    Picker("Voz", selection: $voiceID) {
-                        Text("Automática").tag("")
+                    Picker("Voice", selection: $voiceID) {
+                        Text("Automatic").tag("")
                         ForEach(voices, id: \.identifier) { voice in
                             Text(voice.name + VoiceSettings.qualityLabel(voice.quality))
                                 .tag(voice.identifier)
                         }
                     }
                     if voices.isEmpty {
-                        Text("No hay ninguna voz instalada para este idioma.")
+                        Text("No voice is installed for this language.")
                             .font(.footnote)
                             .foregroundStyle(FaroColor.ash)
                     }
-                    Button("Probar voz") { test() }
+                    Button("Test voice") { test() }
                         .disabled(voices.isEmpty)
                 } header: {
-                    Text("Respuesta hablada")
+                    Text("Spoken reply")
                 } footer: {
-                    Text("Las voces Premium y Mejoradas de Apple suenan mucho mejor, pero hay que descargarlas en Ajustes › Accesibilidad › Contenido hablado › Voces. Aquí solo aparecen las que ya están instaladas.")
+                    Text("Apple's Premium and Enhanced voices sound much better, but you have to download them in Settings › Accessibility › Spoken Content › Voices. Only installed voices show up here.")
                 }
             }
             .scrollContentBackground(.hidden)
             .background(FaroColor.ink)
             .tint(FaroColor.lamp)
-            .navigationTitle("Voz")
+            .navigationTitle("Voice")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cerrar") { dismiss() }
+                    Button("Close") { dismiss() }
                 }
             }
             .task { await loadLocales() }
@@ -104,7 +104,7 @@ struct VoiceSettingsView: View {
     private func test() {
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
         try? AVAudioSession.sharedInstance().setActive(true)
-        let utterance = AVSpeechUtterance(string: "Hola, así sueno en este idioma.")
+        let utterance = AVSpeechUtterance(string: String(localized: "Hi, this is how I sound in this language."))
         utterance.voice = VoiceSettings.voice()
         synthesizer.speak(utterance)
     }

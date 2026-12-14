@@ -1,0 +1,3 @@
+/* Siri phrases from FaroShortcuts in Faro/Intents/AskFaroIntent.swift. Keep ${applicationName} as is. */
+"Ask ${applicationName}" = "Ask ${applicationName}";
+"Ask ${applicationName} a question" = "Ask ${applicationName} a question";

@@ -1,0 +1,761 @@
+/* Faro/Artifacts/ArtifactParser.swift */
+"%@ code" = "%@ code";
+
+/* Faro/Chat/ConversationListView.swift */
+"%@ conversations" = "%@ conversations";
+
+/* Faro/Chat/MessageView.swift */
+"%@ failed" = "%@ failed";
+
+/* Faro/Artifacts/ArtifactView.swift */
+"%@ · Lines: %@" = "%@ · Lines: %@";
+
+/* Faro/Chat/ConversationListView.swift */
+"1 conversation" = "1 conversation";
+
+/* Faro/MCP/MCPServersView.swift */
+"Add" = "Add";
+
+/* Faro/Skills/SkillsView.swift */
+"Add a skill with instructions the model can use in your conversations." = "Add a skill with instructions the model can use in your conversations.";
+
+/* Faro/MCP/MCPServersView.swift */
+"Add an MCP server to give the model external tools." = "Add an MCP server to give the model external tools.";
+
+/* Faro/Projects/ProjectSheet.swift */
+"Add file" = "Add file";
+
+/* Faro/Projects/ProjectSheet.swift */
+"Added at the start of every conversation in the project." = "Added at the start of every conversation in the project.";
+
+/* Faro/Server/ServerPanelView.swift */
+"Address" = "Address";
+
+/* Faro/Settings/GenerationSettingsSheet.swift */
+"Advanced" = "Advanced";
+
+/* Faro/Hub/ModelBrowserView.swift */
+"Already on the device: takes no space and needs no download. Text only." = "Already on the device: takes no space and needs no download. Text only.";
+
+/* Faro/Skills/Skill.swift */
+"Always on" = "Always on";
+
+/* Faro/Settings/SettingsView.swift */
+"App" = "App";
+
+/* Faro/Hub/ModelBrowserView.swift */
+"Apple Intelligence is turned off" = "Apple Intelligence is turned off";
+
+/* Faro/Inference/AppleFoundationEngine.swift */
+"Apple Intelligence isn't available on this device (%@). Turn it on in Settings or pick another model." = "Apple Intelligence isn't available on this device (%@). Turn it on in Settings or pick another model.";
+
+/* Faro/Inference/AppleFoundationEngine.swift */
+"Apple's model only understands text. Pick a vision model to send images." = "Apple's model only understands text. Pick a vision model to send images.";
+
+/* Faro/Hub/ModelBrowserView.swift */
+"Apple's on-device model" = "Apple's on-device model";
+
+/* Faro/Settings/VoiceSettingsView.swift */
+"Apple's Premium and Enhanced voices sound much better, but you have to download them in Settings › Accessibility › Spoken Content › Voices. Only installed voices show up here." = "Apple's Premium and Enhanced voices sound much better, but you have to download them in Settings › Accessibility › Spoken Content › Voices. Only installed voices show up here.";
+
+/* Faro/Settings/GenerationSettingsSheet.swift */
+"Applies from the next message in this conversation." = "Applies from the next message in this conversation.";
+
+/* Faro/Chat/ComposerView.swift */
+"Ask anything" = "Ask anything";
+
+/* Faro/Intents/AskFaroIntent.swift */
+"Ask Faro" = "Ask Faro";
+
+/* Faro/Intents/AskFaroIntent.swift */
+"Ask Faro: ${prompt}" = "Ask Faro: ${prompt}";
+
+/* Faro/Chat/ComposerView.swift */
+"Attach a file" = "Attach a file";
+
+/* Faro/Chat/ComposerView.swift */
+"Attach an image" = "Attach an image";
+
+/* Faro/Settings/VoiceSettingsView.swift */
+"Automatic" = "Automatic";
+
+/* Faro/Settings/VoiceSettingsView.swift */
+"Automatic (%@)" = "Automatic (%@)";
+
+/* Faro/Hub/ModelBrowserView.swift */
+"Browse families" = "Browse families";
+
+/* Faro/Chat/MessageView.swift */
+"Calling %@…" = "Calling %@…";
+
+/* Faro/Chat/ConversationListView.swift */
+"Cancel" = "Cancel";
+
+/* Faro/Hub/ModelBrowserView.swift */
+"Cancel download of %@" = "Cancel download of %@";
+
+/* Faro/Chat/ComposerView.swift */
+"Cancel editing" = "Cancel editing";
+
+/* Faro/Inference/TurnRecorder.swift */
+"Cancelled" = "Cancelled";
+
+/* Faro/Projects/ProjectSheet.swift */
+"Characters: %@" = "Characters: %@";
+
+/* Faro/Projects/ProjectSheet.swift */
+"Characters: %@ of %@" = "Characters: %@ of %@";
+
+/* Faro/Artifacts/ArtifactView.swift */
+"Close" = "Close";
+
+/* Faro/Artifacts/ArtifactView.swift */
+"Code" = "Code";
+
+/* Faro/Hub/ModelPreflight.swift */
+"Compatible." = "Compatible.";
+
+/* Faro/Personalize/Personalization.swift */
+"Concise" = "Concise";
+
+/* Faro/MCP/MCPServersView.swift */
+"Connect" = "Connect";
+
+/* Faro/MCP/MCPServersView.swift */
+"Connect to %@" = "Connect to %@";
+
+/* Faro/Server/ServerPanelView.swift */
+"Connection" = "Connection";
+
+/* Faro/Personalize/PersonalizeView.swift */
+"Context" = "Context";
+
+/* Faro/Chat/ConversationListView.swift */
+"Conversations" = "Conversations";
+
+/* Faro/Settings/SettingsView.swift */
+"Conversations, projects, MCP servers and settings will be deleted, as if the app were freshly installed. This can't be undone." = "Conversations, projects, MCP servers and settings will be deleted, as if the app were freshly installed. This can't be undone.";
+
+/* Faro/Chat/MessageView.swift */
+"Copied" = "Copied";
+
+/* Faro/Artifacts/ArtifactView.swift */
+"Copy" = "Copy";
+
+/* Faro/Server/ServerPanelView.swift */
+"Copy %@" = "Copy %@";
+
+/* Faro/Chat/MarkdownText.swift */
+"Copy code" = "Copy code";
+
+/* Faro/Chat/MessageView.swift */
+"Copy the message" = "Copy the message";
+
+/* Faro/Projects/ProjectSheet.swift */
+"Couldn't add the file" = "Couldn't add the file";
+
+/* Faro/Skills/SkillsView.swift */
+"Couldn't import" = "Couldn't import";
+
+/* Faro/Inference/AppleFoundationEngine.swift */
+"Couldn't open a session with Apple's model." = "Couldn't open a session with Apple's model.";
+
+/* Faro/Files/AttachmentExtractor.swift */
+"Couldn't read the file as text." = "Couldn't read the file as text.";
+
+/* Faro/Files/AttachmentExtractor.swift */
+"Couldn't read the PDF." = "Couldn't read the PDF.";
+
+/* Faro/Chat/ConversationListView.swift */
+"Create" = "Create";
+
+/* Faro/Settings/GenerationSettingsSheet.swift */
+"Customize generation" = "Customize generation";
+
+/* Faro/Inference/ThinkingEffort.swift */
+"Deep" = "Deep";
+
+/* Faro/Chat/ChatView.swift */
+"Default" = "Default";
+
+/* Faro/Settings/SettingsView.swift */
+"Default instructions" = "Default instructions";
+
+/* Faro/Chat/ConversationListView.swift */
+"Delete" = "Delete";
+
+/* Faro/Hub/ModelBrowserView.swift */
+"Delete %@" = "Delete %@";
+
+/* Faro/Hub/ModelBrowserView.swift */
+"Delete %@?" = "Delete %@?";
+
+/* Faro/Hub/ModelBrowserView.swift */
+"Delete all" = "Delete all";
+
+/* Faro/Settings/SettingsView.swift */
+"Delete all conversations?" = "Delete all conversations?";
+
+/* Faro/Hub/ModelBrowserView.swift */
+"Delete all downloaded models?" = "Delete all downloaded models?";
+
+/* Faro/Settings/SettingsView.swift */
+"Delete conversation history" = "Delete conversation history";
+
+/* Faro/Hub/ModelBrowserView.swift */
+"Delete from device" = "Delete from device";
+
+/* Faro/Skills/SkillsView.swift */
+"Delete skill" = "Delete skill";
+
+/* Faro/Inference/ChatViewModel.swift */
+"Describe this image." = "Describe this image.";
+
+/* Faro/Skills/SkillsView.swift */
+"Description" = "Description";
+
+/* Faro/Inference/ThinkingEffort.swift */
+"Direct" = "Direct";
+
+/* Faro/Chat/ChatView.swift */
+"Dismiss the error" = "Dismiss the error";
+
+/* Faro/Hub/ModelCapabilityProbe.swift */
+"doesn't seem to support reasoning" = "doesn't seem to support reasoning";
+
+/* Faro/Hub/ModelCapabilityProbe.swift */
+"doesn't seem to support tool calls" = "doesn't seem to support tool calls";
+
+/* Faro/Projects/ProjectSheet.swift */
+"Done" = "Done";
+
+/* Faro/Voice/VoiceView.swift */
+"Done speaking" = "Done speaking";
+
+/* Faro/Chat/ChatView.swift */
+"Download another model" = "Download another model";
+
+/* Faro/Hub/ModelLoadStatusFormatter.swift */
+"Downloading" = "Downloading";
+
+/* Faro/Hub/ModelBrowserView.swift */
+"Downloads: %@" = "Downloads: %@";
+
+/* Faro/Skills/SkillsView.swift */
+"e.g. Code review" = "e.g. Code review";
+
+/* Faro/Personalize/PersonalizeView.swift */
+"Each conversation can change its own." = "Each conversation can change its own.";
+
+/* Faro/Chat/ConversationListView.swift */
+"Edit" = "Edit";
+
+/* Faro/Skills/SkillsView.swift */
+"Edit skill" = "Edit skill";
+
+/* Faro/Chat/ComposerView.swift */
+"Edit your message" = "Edit your message";
+
+/* Faro/Chat/ComposerView.swift */
+"Editing message" = "Editing message";
+
+/* Faro/Voice/VoiceSettings.swift */
+"Enhanced" = "Enhanced";
+
+/* Faro/Chat/MessageView.swift */
+"Error" = "Error";
+
+/* Faro/Settings/SettingsView.swift */
+"Every conversation will be deleted. This can't be undone." = "Every conversation will be deleted. This can't be undone.";
+
+/* Faro/Chat/ChatView.swift */
+"Everything happens on this device" = "Everything happens on this device";
+
+/* Faro/Settings/SettingsView.swift */
+"Everything happens on this device: none of this leaves it." = "Everything happens on this device: none of this leaves it.";
+
+/* Faro/Voice/VoiceView.swift */
+"Exit voice mode" = "Exit voice mode";
+
+/* Faro/Personalize/Personalization.swift */
+"Explanatory" = "Explanatory";
+
+/* Faro/App/RootView.swift */
+"Faro" = "Faro";
+
+/* Faro/Personalize/Personalization.swift */
+"Formal" = "Formal";
+
+/* Faro/Chat/ChatView.swift */
+"Generation" = "Generation";
+
+/* Faro/Settings/VoiceSettingsView.swift */
+"Hi, this is how I sound in this language." = "Hi, this is how I sound in this language.";
+
+/* Faro/Chat/MessageView.swift */
+"Hide the call" = "Hide the call";
+
+/* Faro/Chat/MessageView.swift */
+"Hide the reasoning" = "Hide the reasoning";
+
+/* Faro/Settings/SettingsView.swift */
+"How the model should reply" = "How the model should reply";
+
+/* Faro/Artifacts/ArtifactParser.swift */
+"HTML document" = "HTML document";
+
+/* Faro/Skills/SkillsView.swift */
+"Import SKILL.md" = "Import SKILL.md";
+
+/* Faro/Projects/ProjectSheet.swift */
+"Instructions" = "Instructions";
+
+/* Faro/Server/ServerPanelView.swift */
+"Interface" = "Interface";
+
+/* Faro/MCP/MCPConnectionManager.swift */
+"Invalid MCP server URL." = "Invalid MCP server URL.";
+
+/* Faro/Hub/ModelPreflight.swift */
+"Invalid repository ID." = "Invalid repository ID.";
+
+/* Faro/Artifacts/ArtifactParser.swift */
+"JavaScript code" = "JavaScript code";
+
+/* Faro/Artifacts/ArtifactParser.swift */
+"JSON data" = "JSON data";
+
+/* Faro/Projects/ProjectSheet.swift */
+"Knowledge" = "Knowledge";
+
+/* Faro/Settings/VoiceSettingsView.swift */
+"Language" = "Language";
+
+/* Faro/Voice/VoiceView.swift */
+"Language and voice" = "Language and voice";
+
+/* Faro/Voice/VoiceView.swift */
+"Listening…" = "Listening…";
+
+/* Faro/Hub/ModelLoadStatusFormatter.swift */
+"Loading into memory…" = "Loading into memory…";
+
+/* Faro/Settings/SettingsView.swift */
+"Local server" = "Local server";
+
+/* Faro/Settings/SettingsView.swift */
+"Manage models" = "Manage models";
+
+/* Faro/Artifacts/ArtifactParser.swift */
+"Markdown document" = "Markdown document";
+
+/* Faro/Settings/GenerationSettingsSheet.swift */
+"Max tokens: %@" = "Max tokens: %@";
+
+/* Faro/Hub/ModelPreflight.swift */
+"may not fit in this device's recommended memory" = "may not fit in this device's recommended memory";
+
+/* Faro/MCP/MCPServersView.swift */
+"MCP tools" = "MCP tools";
+
+/* Faro/Skills/SkillsView.swift */
+"Mode" = "Mode";
+
+/* Faro/Chat/ChatView.swift */
+"Model" = "Model";
+
+/* Faro/Hub/ModelBrowserView.swift */
+"Model name" = "Model name";
+
+/* Faro/Hub/ModelBrowserView.swift */
+"Models" = "Models";
+
+/* Faro/Chat/ConversationListView.swift */
+"Move to project" = "Move to project";
+
+/* Faro/Chat/ConversationListView.swift */
+"Name" = "Name";
+
+/* Faro/App/RootView.swift */
+"New conversation" = "New conversation";
+
+/* Faro/MCP/MCPServersView.swift */
+"New MCP server" = "New MCP server";
+
+/* Faro/Chat/ConversationListView.swift */
+"New project" = "New project";
+
+/* Faro/Skills/SkillsView.swift */
+"New skill" = "New skill";
+
+/* Faro/Chat/MessageView.swift */
+"Next version" = "Next version";
+
+/* Faro/Server/ServerPanelView.swift */
+"No active network found." = "No active network found.";
+
+/* Faro/Hub/ModelPreflight.swift */
+"No config.json found: this doesn't look like an MLX model." = "No config.json found: this doesn't look like an MLX model.";
+
+/* Faro/Chat/ConversationListView.swift */
+"No conversations yet." = "No conversations yet.";
+
+/* Faro/Projects/ProjectSheet.swift */
+"No documents yet." = "No documents yet.";
+
+/* Faro/Hub/ModelBrowserView.swift */
+"No models downloaded yet." = "No models downloaded yet.";
+
+/* Faro/Server/ServerPanelView.swift */
+"No requests yet." = "No requests yet.";
+
+/* Faro/Hub/ModelBrowserView.swift */
+"No results." = "No results.";
+
+/* Faro/Settings/VoiceSettingsView.swift */
+"No voice is installed for this language." = "No voice is installed for this language.";
+
+/* Faro/Chat/ConversationListView.swift */
+"None" = "None";
+
+/* Faro/Inference/ThinkingEffort.swift */
+"Normal" = "Normal";
+
+/* Faro/Skills/Skill.swift */
+"Off" = "Off";
+
+/* Faro/Projects/ProjectSheet.swift */
+"OK" = "OK";
+
+/* Faro/Hub/ModelBrowserView.swift */
+"On this device" = "On this device";
+
+/* Faro/Personalize/PersonalizeView.swift */
+"Personalization" = "Personalization";
+
+/* Faro/Personalize/PersonalizeView.swift */
+"Preferences" = "Preferences";
+
+/* Faro/Voice/VoiceSettings.swift */
+"Premium" = "Premium";
+
+/* Faro/Chat/MessageView.swift */
+"Preparing the model…" = "Preparing the model…";
+
+/* Faro/Artifacts/ArtifactView.swift */
+"Preview" = "Preview";
+
+/* Faro/Chat/MessageView.swift */
+"Previous version" = "Previous version";
+
+/* Faro/Settings/SettingsView.swift */
+"Privacy policy" = "Privacy policy";
+
+/* Faro/Projects/ProjectSheet.swift */
+"Project" = "Project";
+
+/* Faro/Projects/ProjectSheet.swift */
+"Project name" = "Project name";
+
+/* Faro/Chat/ConversationListView.swift */
+"Projects" = "Projects";
+
+/* Faro/Artifacts/ArtifactParser.swift */
+"Python code" = "Python code";
+
+/* Faro/Intents/AskFaroIntent.swift */
+"Question" = "Question";
+
+/* Faro/Chat/ChatView.swift */
+"Reasoning" = "Reasoning";
+
+/* Faro/Server/ServerPanelView.swift */
+"Recent activity" = "Recent activity";
+
+/* Faro/Settings/VoiceSettingsView.swift */
+"Recognition" = "Recognition";
+
+/* Faro/Hub/ModelBrowserView.swift */
+"Recommended" = "Recommended";
+
+/* Faro/Chat/MessageView.swift */
+"Regenerate" = "Regenerate";
+
+/* Faro/Chat/MessageView.swift */
+"Regenerate the reply" = "Regenerate the reply";
+
+/* Faro/Chat/MessageView.swift */
+"Regenerate with" = "Regenerate with";
+
+/* Faro/Chat/ComposerView.swift */
+"Remove the file" = "Remove the file";
+
+/* Faro/Chat/ComposerView.swift */
+"Remove the image" = "Remove the image";
+
+/* Faro/Chat/ConversationListView.swift */
+"Rename" = "Rename";
+
+/* Faro/Chat/ConversationListView.swift */
+"Rename conversation" = "Rename conversation";
+
+/* Faro/Settings/GenerationSettingsSheet.swift */
+"Repetition penalty" = "Repetition penalty";
+
+/* Faro/Personalize/PersonalizeView.swift */
+"Reply style" = "Reply style";
+
+/* Faro/Chat/MessageView.swift */
+"Request" = "Request";
+
+/* Faro/Hub/ModelBrowserView.swift */
+"Requires Apple Intelligence to be turned on in Settings." = "Requires Apple Intelligence to be turned on in Settings.";
+
+/* Faro/Settings/SettingsView.swift */
+"Reset and delete models" = "Reset and delete models";
+
+/* Faro/Settings/SettingsView.swift */
+"Reset and keep models" = "Reset and keep models";
+
+/* Faro/Settings/SettingsView.swift */
+"Reset Faro" = "Reset Faro";
+
+/* Faro/Settings/SettingsView.swift */
+"Reset Faro?" = "Reset Faro?";
+
+/* Faro/Chat/MessageView.swift */
+"Response" = "Response";
+
+/* Faro/Settings/GenerationSettingsSheet.swift */
+"Restore recommended" = "Restore recommended";
+
+/* Faro/Chat/ConversationListView.swift */
+"Save" = "Save";
+
+/* Faro/Chat/ChatView.swift */
+"Scroll to bottom" = "Scroll to bottom";
+
+/* Faro/Hub/ModelBrowserView.swift */
+"Search Hugging Face" = "Search Hugging Face";
+
+/* Faro/Chat/ComposerView.swift */
+"Send" = "Send";
+
+/* Faro/Intents/AskFaroIntent.swift */
+"Sends a question to an AI model running on this device, offline." = "Sends a question to an AI model running on this device, offline.";
+
+/* Faro/Server/ServerPanelView.swift */
+"Server" = "Server";
+
+/* Faro/Server/ServerPanelView.swift */
+"Server on" = "Server on";
+
+/* Faro/Chat/ConversationListView.swift */
+"Settings" = "Settings";
+
+/* Faro/Artifacts/ArtifactView.swift */
+"Share" = "Share";
+
+/* Faro/Chat/MessageView.swift */
+"Show all" = "Show all";
+
+/* Faro/Chat/MessageView.swift */
+"Show less" = "Show less";
+
+/* Faro/Chat/MessageView.swift */
+"Show the call" = "Show the call";
+
+/* Faro/Chat/MessageView.swift */
+"Show the reasoning" = "Show the reasoning";
+
+/* Faro/Server/ServerPanelView.swift */
+"Show token" = "Show token";
+
+/* Faro/Hub/ModelBrowserView.swift */
+"Sizes are file sizes. Actual memory use also depends on the context and the generation." = "Sizes are file sizes. Actual memory use also depends on the context and the generation.";
+
+/* Faro/Chat/MessageView.swift */
+"Skill: %@" = "Skill: %@";
+
+/* Faro/Settings/SettingsView.swift */
+"Skills" = "Skills";
+
+/* Faro/Artifacts/ArtifactParser.swift */
+"Snippet" = "Snippet";
+
+/* Faro/Voice/VoiceView.swift */
+"Speak" = "Speak";
+
+/* Faro/Voice/VoiceSession.swift */
+"Speech recognition isn't available for this language." = "Speech recognition isn't available for this language.";
+
+/* Faro/Settings/VoiceSettingsView.swift */
+"Spoken reply" = "Spoken reply";
+
+/* Faro/Chat/ComposerView.swift */
+"Stop the reply" = "Stop the reply";
+
+/* Faro/Hub/ModelBrowserView.swift */
+"Storage used: %@" = "Storage used: %@";
+
+/* Faro/Chat/ChatView.swift */
+"Style" = "Style";
+
+/* Faro/Inference/ChatViewModel.swift */
+"Summarize this file." = "Summarize this file.";
+
+/* Faro/Settings/SettingsView.swift */
+"Support" = "Support";
+
+/* Faro/Artifacts/ArtifactParser.swift */
+"SVG image" = "SVG image";
+
+/* Faro/Artifacts/ArtifactParser.swift */
+"Swift code" = "Swift code";
+
+/* Faro/Hub/ModelBrowserView.swift */
+"System" = "System";
+
+/* Faro/Intents/AskFaroIntent.swift */
+"System instructions" = "System instructions";
+
+/* Faro/Settings/GenerationSettingsSheet.swift */
+"System prompt" = "System prompt";
+
+/* Faro/Voice/VoiceView.swift */
+"Tap to speak" = "Tap to speak";
+
+/* Faro/Settings/GenerationSettingsSheet.swift */
+"Temperature" = "Temperature";
+
+/* Faro/Settings/VoiceSettingsView.swift */
+"Test voice" = "Test voice";
+
+/* Faro/Artifacts/ArtifactView.swift */
+"text" = "text";
+
+/* Faro/Inference/ChatViewModel.swift */
+"The model used up its max tokens reasoning and never answered. Try “Direct” or raise the maximum in Generation." = "The model used up its max tokens reasoning and never answered. Try “Direct” or raise the maximum in Generation.";
+
+/* Faro/MCP/MCPServersView.swift */
+"The model will be able to send information to this server when it uses its tools. Only turn it on if you trust it." = "The model will be able to send information to this server when it uses its tools. Only turn it on if you trust it.";
+
+/* Faro/Hub/ModelPreflight.swift */
+"The model's tokenizer is missing." = "The model's tokenizer is missing.";
+
+/* Faro/Settings/GenerationSettingsSheet.swift */
+"The recommended values work well for most models." = "The recommended values work well for most models.";
+
+/* Faro/Inference/ChatViewModel.swift */
+"The reply was cut off at the max tokens limit." = "The reply was cut off at the max tokens limit.";
+
+/* Faro/Server/ServerPanelView.swift */
+"The server only responds while Faro is open in the foreground." = "The server only responds while Faro is open in the foreground.";
+
+/* Faro/MCP/MCPConnectionManager.swift */
+"The tool returned an error." = "The tool returned an error.";
+
+/* Faro/Settings/SettingsView.swift */
+"They apply to new conversations. Each conversation can change its own." = "They apply to new conversations. Each conversation can change its own.";
+
+/* Faro/Chat/MessageView.swift */
+"Thinking…" = "Thinking…";
+
+/* Faro/Hub/ModelBrowserView.swift */
+"This frees %@." = "This frees %@.";
+
+/* Faro/Hub/ModelBrowserView.swift */
+"This frees %@. The model in use is kept." = "This frees %@. The model in use is kept.";
+
+/* Faro/Hub/ModelBrowserView.swift */
+"This frees %@. You'll have to download it again to use it." = "This frees %@. You'll have to download it again to use it.";
+
+/* Faro/Skills/SkillsView.swift */
+"This is what the model reads to decide whether to use it." = "This is what the model reads to decide whether to use it.";
+
+/* Faro/Settings/VoiceSettingsView.swift */
+"This language is transcribed on Apple's servers, not on the device." = "This language is transcribed on Apple's servers, not on the device.";
+
+/* Faro/Hub/ModelPreflight.swift */
+"This repository has no .safetensors weights." = "This repository has no .safetensors weights.";
+
+/* Faro/Chat/MessageView.swift */
+"Thought for %@ min %@ s" = "Thought for %@ min %@ s";
+
+/* Faro/Chat/MessageView.swift */
+"Thought for %@ s" = "Thought for %@ s";
+
+/* Faro/Chat/MessageView.swift */
+"Thoughts" = "Thoughts";
+
+/* Faro/Chat/ConversationListView.swift */
+"Title" = "Title";
+
+/* Faro/Server/ServerPanelView.swift */
+"Token" = "Token";
+
+/* Faro/MCP/MCPServersView.swift */
+"Token (optional)" = "Token (optional)";
+
+/* Faro/Settings/GenerationSettingsSheet.swift */
+"Top-K: %@" = "Top-K: %@";
+
+/* Faro/Settings/VoiceSettingsView.swift */
+"Transcribed on the device: your voice doesn't leave it." = "Transcribed on the device: your voice doesn't leave it.";
+
+/* Faro/Projects/ProjectSheet.swift */
+"truncated" = "truncated";
+
+/* Faro/Artifacts/ArtifactParser.swift */
+"TypeScript code" = "TypeScript code";
+
+/* Faro/MCP/MCPConnectionManager.swift */
+"Unknown tool: %@." = "Unknown tool: %@.";
+
+/* Faro/MCP/MCPServersView.swift */
+"URL (https://…)" = "URL (https://…)";
+
+/* Faro/Hub/ModelBrowserView.swift */
+"Use" = "Use";
+
+/* Faro/Settings/GenerationSettingsSheet.swift */
+"Use as default for new conversations" = "Use as default for new conversations";
+
+/* Faro/Chat/MessageView.swift */
+"Using a tool…" = "Using a tool…";
+
+/* Faro/Hub/ModelBrowserView.swift */
+"Variants: %@ · Downloaded: %@" = "Variants: %@ · Downloaded: %@";
+
+/* Faro/Chat/MessageView.swift */
+"Version %@ of %@" = "Version %@ of %@";
+
+/* Faro/Hub/ModelBrowserView.swift */
+"Vision" = "Vision";
+
+/* Faro/Settings/SettingsView.swift */
+"Voice" = "Voice";
+
+/* Faro/Chat/ChatView.swift */
+"Voice mode" = "Voice mode";
+
+/* Faro/Voice/VoiceView.swift */
+"Voice mode needs microphone and speech recognition permission." = "Voice mode needs microphone and speech recognition permission.";
+
+/* Faro/Personalize/PersonalizeView.swift */
+"What Faro should keep in mind when replying" = "What Faro should keep in mind when replying";
+
+/* Faro/Personalize/PersonalizeView.swift */
+"What you do" = "What you do";
+
+/* Faro/Skills/SkillsView.swift */
+"When it should be used" = "When it should be used";
+
+/* Faro/Chat/MessageView.swift */
+"Writing…" = "Writing…";
+
+/* Faro/Chat/ChatView.swift */
+"Your first message will download %@%@." = "Your first message will download %@%@.";
+
+/* Faro/Personalize/PersonalizeView.swift */
+"Your name" = "Your name";

@@ -14,8 +14,8 @@ enum MCPClientError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .invalidURL: return "URL de servidor MCP no válida."
-        case .unknownTool(let name): return "Herramienta desconocida: \(name)."
+        case .invalidURL: return String(localized: "Invalid MCP server URL.")
+        case .unknownTool(let name): return String(localized: "Unknown tool: \(name).")
         case .toolFailed(let message): return message
         }
     }
@@ -98,7 +98,7 @@ actor MCPConnectionManager {
         }.joined(separator: "\n")
 
         if isError == true {
-            throw MCPClientError.toolFailed(text.isEmpty ? "La herramienta devolvió un error." : text)
+            throw MCPClientError.toolFailed(text.isEmpty ? String(localized: "The tool returned an error.") : text)
         }
         return text
     }

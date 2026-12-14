@@ -89,7 +89,7 @@ final class ChatMessage {
     /// inline format so old and new messages prompt identically.
     var promptText: String {
         guard let attachmentName, let attachmentText else { return content }
-        return "Archivo adjunto: \(attachmentName)\n\n\(attachmentText)\n\n---\n\n\(content)"
+        return "Attached file: \(attachmentName)\n\n\(attachmentText)\n\n---\n\n\(content)"
     }
 }
 

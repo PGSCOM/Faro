@@ -18,8 +18,8 @@ enum ModelCapabilityProbe {
         /// it's surfaced (pre-download, or a row for a model already on disk).
         var warnings: [String] {
             var messages: [String] = []
-            if supportsTools == false { messages.append("no parece admitir llamadas a herramientas") }
-            if supportsReasoning == false { messages.append("no parece admitir razonamiento") }
+            if supportsTools == false { messages.append(String(localized: "doesn't seem to support tool calls")) }
+            if supportsReasoning == false { messages.append(String(localized: "doesn't seem to support reasoning")) }
             return messages
         }
     }

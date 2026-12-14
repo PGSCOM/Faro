@@ -63,7 +63,7 @@ final class Project {
         var wasTruncated = false
         for document in documents {
             guard remaining > 0 else { wasTruncated = true; break }
-            let piece = "Documento del proyecto: \(document.fileName)\n\n\(document.text)"
+            let piece = "Project document: \(document.fileName)\n\n\(document.text)"
             if piece.count > remaining {
                 parts.append(String(piece.prefix(remaining)))
                 wasTruncated = true
@@ -77,7 +77,7 @@ final class Project {
         guard !parts.isEmpty else { return "" }
         var block = parts.joined(separator: "\n\n---\n\n")
         if wasTruncated {
-            block += "\n\n[el conocimiento del proyecto se truncó por longitud]"
+            block += "\n\n[the project knowledge was truncated for length]"
         }
         return block
     }

@@ -14,7 +14,7 @@ struct MCPServersView: View {
         NavigationStack {
             List {
                 if servers.isEmpty {
-                    Text("Añade un servidor MCP para dar herramientas externas al modelo.")
+                    Text("Add an MCP server to give the model external tools.")
                         .foregroundStyle(FaroColor.ash)
                 }
                 ForEach(servers) { server in
@@ -51,7 +51,7 @@ struct MCPServersView: View {
                 }
                 .onDelete(perform: delete)
             }
-            .navigationTitle("Herramientas MCP")
+            .navigationTitle("MCP tools")
             .toolbar {
                 ToolbarItem {
                     Button {
@@ -67,16 +67,16 @@ struct MCPServersView: View {
                 }
             }
             .alert(
-                pendingConfirmation.map { "Conectar con \($0.name)" } ?? "",
+                pendingConfirmation.map { String(localized: "Connect to \($0.name)") } ?? "",
                 isPresented: Binding(
                     get: { pendingConfirmation != nil },
                     set: { if !$0 { pendingConfirmation = nil } }
                 )
             ) {
-                Button("Cancelar", role: .cancel) { pendingConfirmation = nil }
-                Button("Conectar") { confirmAndEnable() }
+                Button("Cancel", role: .cancel) { pendingConfirmation = nil }
+                Button("Connect") { confirmAndEnable() }
             } message: {
-                Text("El modelo podrá enviar información a este servidor al usar sus herramientas. Actívalo solo si confías en él.")
+                Text("The model will be able to send information to this server when it uses its tools. Only turn it on if you trust it.")
             }
         }
     }
@@ -150,19 +150,19 @@ private struct AddMCPServerSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                TextField("Nombre", text: $name)
+                TextField("Name", text: $name)
                 TextField("URL (https://…)", text: $url)
                     .textInputAutocapitalization(.never)
                     .keyboardType(.URL)
-                SecureField("Token (opcional)", text: $token)
+                SecureField("Token (optional)", text: $token)
             }
-            .navigationTitle("Nuevo servidor MCP")
+            .navigationTitle("New MCP server")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancelar") { dismiss() }
+                    Button("Cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Añadir") {
+                    Button("Add") {
                         onAdd(name.isEmpty ? url : name, url, token)
                         dismiss()
                     }

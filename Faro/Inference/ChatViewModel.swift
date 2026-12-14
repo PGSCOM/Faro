@@ -160,11 +160,11 @@ final class ChatViewModel {
         let editing = editingMessage
         editingMessage = nil
 
-        let defaultText = pendingAttachment != nil ? "Resume este archivo." : "Describe esta imagen."
+        let defaultText = pendingAttachment != nil ? String(localized: "Summarize this file.") : String(localized: "Describe this image.")
         let userText = typed.isEmpty ? defaultText : typed
         let attachmentName = pendingAttachment?.fileName
         let attachmentText = pendingAttachment.map { attachment in
-            attachment.text + (attachment.wasTruncated ? "\n\n[el archivo se truncó por longitud]" : "")
+            attachment.text + (attachment.wasTruncated ? "\n\n[the file was truncated for length]" : "")
         }
         pendingAttachment = nil
         let imageData = pendingImageData
@@ -321,8 +321,8 @@ final class ChatViewModel {
 
             if stoppedAtTokenLimit {
                 errorMessage = assistantMessage.content.isEmpty
-                    ? "El modelo agotó el máximo de tokens razonando y no llegó a responder. Prueba «Directo» o sube el máximo en Generación."
-                    : "La respuesta se cortó al llegar al máximo de tokens."
+                    ? String(localized: "The model used up its max tokens reasoning and never answered. Try “Direct” or raise the maximum in Generation.")
+                    : String(localized: "The reply was cut off at the max tokens limit.")
             }
 
             // Only a clean turn with no reasoning leaves a KV cache worth
@@ -429,7 +429,7 @@ final class ChatViewModel {
         phaseStartedAt = .now
     }
 
-    /// The sidebar is useless when every row reads "Nueva conversación",
+    /// The sidebar is useless when every row reads "New conversation",
     /// so the first thing actually asked becomes the title.
     private func nameConversationIfNeeded(from text: String) {
         guard conversation.messages.filter({ $0.role == .user }).count <= 1 else { return }

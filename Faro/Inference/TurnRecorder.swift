@@ -102,7 +102,7 @@ final class TurnRecorder {
         var changed = false
         for index in steps.indices {
             guard case .tool(var record) = steps[index].kind, case .running = record.status else { continue }
-            record.status = .failed("Cancelada")
+            record.status = .failed(String(localized: "Cancelled"))
             steps[index].kind = .tool(record)
             steps[index].seconds = Date.now.timeIntervalSince(steps[index].startedAt)
             changed = true

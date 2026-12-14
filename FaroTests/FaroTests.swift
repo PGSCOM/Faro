@@ -361,8 +361,8 @@ struct VoiceSettingsTests {
 
 struct ReasoningCardTests {
     @Test func namesTheBlockBeforeItHasADuration() {
-        #expect(ReasoningCard.durationLabel(nil) == "Pensamientos")
-        #expect(ReasoningCard.durationLabel(0.4) == "Pensamientos")
+        #expect(ReasoningCard.durationLabel(nil) == "Thoughts")
+        #expect(ReasoningCard.durationLabel(0.4) == "Thoughts")
     }
 
     @Test func reportsSecondsAndMinutes() {
@@ -728,7 +728,7 @@ struct ProjectContextTests {
             ProjectDocument(fileName: "grande.txt", text: String(repeating: "x", count: Project.knowledgeCharacterLimit + 500), wasTruncated: false)
         ]
         #expect(project.contextBlock.count <= Project.knowledgeCharacterLimit + 100)
-        #expect(project.contextBlock.contains("se truncó por longitud"))
+        #expect(project.contextBlock.contains("truncated for length"))
     }
 
     @Test func conversationPrependsItsProjectsContextBlock() {

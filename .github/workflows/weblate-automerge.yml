@@ -1,0 +1,44 @@
+name: Merge Weblate translations
+
+# Translations land on their own: once CI passes on a pull request opened by
+# Hosted Weblate's bot, merge it. CI is what makes that safe: the `strings`
+# job rejects a translation that breaks a placeholder, and `build` proves
+# the app still compiles with it.
+#
+# `workflow_run` instead of `pull_request`: if Weblate's PR comes from a fork,
+# its `pull_request` run gets a read-only token. This runs in this repo's
+# context and never checks out the PR's code, it only merges through the API.
+
+on:
+  workflow_run:
+    workflows: ["Build unsigned IPA"]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Merge if it's Weblate's
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          # A fork's run carries no PR number, so find it by its head commit.
+          # Matching the SHA also means nothing pushed after this green run
+          # gets merged untested.
+          PR=$(gh pr list --state open --author app/hosted-weblate --json number,headRefOid \
+            --jq ".[] | select(.headRefOid == \"$HEAD_SHA\") | .number")
+          if [ -z "$PR" ]; then
+            echo "Not an open Weblate PR at $HEAD_SHA, nothing to do."
+            exit 0
+          fi
+          gh pr merge "$PR" --squash --subject "Update translations from Weblate (#$PR)"

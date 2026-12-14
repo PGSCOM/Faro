@@ -5,8 +5,8 @@ name: Merge Weblate translations
 # job rejects a translation that breaks a placeholder, and `build` proves
 # the app still compiles with it.
 #
-# `workflow_run` instead of `pull_request`: Weblate's PRs come from a fork,
-# whose `pull_request` runs get a read-only token. This runs in this repo's
+# `workflow_run` instead of `pull_request`: if Weblate's PR comes from a fork,
+# its `pull_request` run gets a read-only token. This runs in this repo's
 # context and never checks out the PR's code, it only merges through the API.
 
 on:
@@ -35,7 +35,7 @@ jobs:
           # A fork's run carries no PR number, so find it by its head commit.
           # Matching the SHA also means nothing pushed after this green run
           # gets merged untested.
-          PR=$(gh pr list --state open --author weblate --json number,headRefOid \
+          PR=$(gh pr list --state open --author app/hosted-weblate --json number,headRefOid \
             --jq ".[] | select(.headRefOid == \"$HEAD_SHA\") | .number")
           if [ -z "$PR" ]; then
             echo "Not an open Weblate PR at $HEAD_SHA, nothing to do."
